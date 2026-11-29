@@ -27,7 +27,8 @@ The Text Value connector captures text input from your product page and replaces
 
 <Accordion title="Page Count">
 The Page Count connector sends the number of pages in the design to your input field whenever the customer adds or removes a page. This is useful for products priced by the page, like Booklets, Catalogs, and Magazines.<br/>
-This connector only sends data from the editor to your page; it does not change how many pages the editor opens with. To have the editor repeat a page as many times as the customer chose on your product page, use the **Page Clone** connector.
+This connector only sends data from the editor to your page; it does not change how many pages the editor opens with. To have the editor repeat a page as many times as the customer chose on your product page, use the **Page Clone** connector.<br/>
+On a [sticker pack](/guides/designs/modules/stickers#sticker-packs), each sticker is a page, so this connector sends the number of stickers, for example to the quantity.
 </Accordion>
 
 <Accordion title="Printed Sides">
@@ -42,7 +43,8 @@ This can be used to show or hide any specific page in the editor.
 </Accordion>
 
 <Accordion title="Page Clone">
-This connector clones a single page in the editor by the number of times spectified in your input / dropdown field. For instance, if you have a product with front & back with inner pages, you can have the editor clone the inner pages to the number of times specified in your input field.
+This connector clones a single page in the editor by the number of times specified in your input / dropdown field. For instance, if you have a product with front & back with inner pages, you can have the editor clone the inner pages to the number of times specified in your input field. The page is cloned when the editor opens; the editor then shows the first page.<br/>
+On a [sticker pack](/guides/designs/modules/stickers#sticker-packs), the field's number is the number of stickers, and the editor follows it while it is open too: when the customer changes it, blank stickers are added, or the last ones are removed (after asking, if they have artwork).
 </Accordion>
 
 <Accordion title="Design Selector">

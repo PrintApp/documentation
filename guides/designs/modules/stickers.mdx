@@ -1,46 +1,100 @@
 ---
 title: Stickers Generator
-description: "How to use the Stickers Generator module in Print app"
+description: "Die-cut and shaped stickers: a cut line traced from the artwork, shapes for customers to pick, and sticker packs."
 ---
 
-The Stickers Generator module allows you and your customers to create and customize stickers from any graphic assets like Texts, Shapes, SVGs, and Images. This module is perfect for creating custom stickers for various purposes, such as branding, decoration, or personal use.
+The Stickers Generator module turns a design into a die-cut sticker. Your customers add texts, shapes, SVGs and images, and the editor draws the cut line for them: around the artwork, or along a shape they pick, such as a circle, a star or a heart. You can sell one sticker at a time, or packs where every sticker has its own design and shape. The print file carries the cut line as a spot color your cutter reads.
 
 <Tip>
-**You can try out a demo [Sample Here](https://create.print.app/cid_m4iwTA)**
+**You can try a demo [here](https://create.print.app/cid_m4iwTA).**
 </Tip>
 
-<Frame caption="Text + Graphics Sticker">
-    <img src="/images/stickers-dash.png" />
+<Frame caption="A free-form sticker: the cut line follows the artwork at an even margin">
+    <img src="/images/sticker-freeform.webp" />
 </Frame>
 
-<Tip>
-Once set up, the Sticker module traces every Object (excluding dummy objects) on your canvas and generates a margin and a cut line around them. This cut line is what will be used to cut out the stickers after printing.
-</Tip>
+<Note>
+Shapes, sticker packs and **Cut outer edge only** are in the new editor. Stores created since August 25, 2026 start on it. Older stores turn it on in the dashboard under **Settings**, **Designer**, with **Switch to new Editor**.
+</Note>
 
-### How to configure a Stickers module
+## Set up the Stickers module
 
--   To get started, create a new Design in your [Admin Designs page](https://admin.print.app/designs)
-
--   Set the design dimensions you want for the stickers. This could be any size, but common sizes include 2x2 inches, 3x3 inches, or 4x4 inches.
-
--   Click the Design tab on the left panel and then click the `Add a Module` button and select Stickers Module from the list.
+1. Create a new design in your [Admin Designs page](https://admin.print.app/designs), at the size you sell, for example 10 × 10 cm or 3 × 3 inches. The page is the largest sticker you print.
+2. Click the **Design** tab on the left, click **Add a Module**, and pick the **Stickers** module.
     <img width="320" src="/images/add-module-sticker.png" />
+3. Set it up with the settings below. Add some texts, shapes or images to the page to see the cut line.
+4. Save the design, assign it to a product, and test it as a customer on your store.
 
--   Next, you will see the Stickers Module configuration form as shown below:
-    <img width="320" src="/images/sticker-panel.png" />
+A sticker design has no bleed and a see-through page, so the sticker shows on its own, as it will be cut.
 
-    - **Margin**: This is the space between the edge of the sticker and the cut line in millimeters. You you can adjust this based on your design needs.
-    
-    - **Users can change margin**: Toggling this option On allows your customers to adjust the margin themselves when customizing their stickers. It will display a slider on the canvas for easy adjustment.
-    
-    - **Cutline Width**: This is the thickness of the cut line in pixels. A thicker line may be more visible, but it could also affect the precision of the cut.
+## Settings
 
-    - **Cutline Name**: This defaults to `"Cutcontour"`, which is a standard name used by many cutting machines. This name is included in the PDF output, so that your machine can read it and identify the cutting path to follow. You can change this if your cutting machine requires a different name.
+<Frame caption="The Stickers module's settings">
+    <img width="320" src="/images/sticker-settings.png" />
+</Frame>
 
-    - **Cutline Color**: This is the color of the cut line in the design. You can choose any color that works best for your design and cutting machine. This can be a standard RGB or CMYK color from your color palettes.
+- **Margin**: the gap between the artwork and the cut line, as a number from 1 to 100. Each step is about 0.16 mm; the default, 30, is about 4.7 mm. On a free-form sticker it is the white border around the artwork; on a shape, it is the space the artwork keeps from the cut line.
+- **Users can change Margin**: shows customers the sticker panel on the canvas: the shape buttons, a margin slider, and on phones the **Add Sticker** button. Turn it off to keep the shape and margin as you set them.
+- **Stickers**: **One sticker**, a **Fixed pack**, or **Customer chooses**. See [Sticker packs](#sticker-packs).
+- **Shape**: the shape a new sticker starts with. See [Shapes](#shapes).
+- **Corner radius %**: how round the corners of the square, rectangle, triangle and hexagon are, as a percentage of the shape's shorter side. `0` is sharp.
+- **Shapes Customers Can Pick**: the shapes offered to your customers. With fewer than two on, customers see no shape buttons and keep the starting shape.
+- **Cut outer edge only**: on free-form stickers, cut only around the outside of the artwork, with no cut lines around holes inside it, such as the inside of an "O".
+- **Remove Image background**: removes the background of a photo when a customer adds it. Only the classic editor uses this setting so far.
+- **CutLine Width**: the thickness of the cut line in pixels, as it shows in the editor and the file.
+- **CutLine Name**: the name of the spot color the cut line prints in. It defaults to `cutcontour`, which most cutters and RIPs read. Change it if yours expects another name.
+- **CutLine Color**: the color the cut line is drawn in. It can be any RGB or CMYK color from your palettes.
+- **Fill Color**: the sticker's background color under the artwork, white by default. It can be any RGB or CMYK color from your palettes.
 
-    - **Fill Color**: This is the background color of the sticker. Usually White, you can choose any color that complements your design. This can be a standard RGB or CMYK color from your color palettes.
+## Shapes
 
--   Once configured, try adding some Texts, Shapes, SVGs, or Images to your canvas and you should see the sticker style generated like a cloud around your objects. The design background is set to transparent.
+Customers pick a shape with one click, from the shapes you offer:
 
--   Save your Design and assign it to a product and test as a customer on your web store.
+| Shape | How it is cut |
+| --- | --- |
+| Free-form | Around the artwork, at the margin |
+| Circle, Square | The largest that fits the page, centered |
+| Rectangle | The page, with rounded corners |
+| Triangle, Star, Hexagon, Diamond, Heart | The largest that fits the page, centered |
+| Ellipse | A 3 : 2 oval, the largest that fits the page |
+| Arrow | Pointing right, as wide as the page |
+
+A shape is the same size whatever the artwork: a 10 × 10 cm design cuts a 10 cm circle. The artwork is fitted inside it:
+
+- **Picking a shape** scales and centers the artwork so that it sits whole inside the shape, with the margin as its gap to the cut line. Nothing is cropped, and the customer doesn't have to resize anything. Changing the margin fits it again.
+- **Adding artwork that pokes out of the shape** moves and, if it must, shrinks the whole design just enough to fit again. It never grows it.
+- **Each fit is one undo step.** Anything the customer moves or resizes by hand stays where they put it.
+- **Designs with locked objects are never refitted**, so a layout you fixed stays as you made it.
+
+On the canvas, the page outside the shape disappears and the cut line is drawn over the artwork, so the customer sees the sticker as it will be cut. The print file isn't clipped this way: it holds everything on the page, and the cut line marks the shape.
+
+## Sticker packs
+
+People often order stickers in batches. With a sticker pack, each sticker is its own page with its own artwork and shape, and the whole pack is one order.
+
+<Frame caption="A pack of five stickers, each with its own shape">
+    <img src="/images/sticker-pack.webp" />
+</Frame>
+
+Choose the pack in the **Stickers** setting:
+
+- **One sticker**: a single sticker. This is how existing designs work.
+- **Fixed pack**: exactly the number of stickers in **Stickers in pack**, for example an 8-pack. Customers can't add or remove stickers. If a [Page Clone connector](#the-number-of-stickers-and-your-product-page) brings the number from your product page, that number is used instead.
+- **Customer chooses**: customers add and remove stickers between **Fewest stickers** and **Most stickers** (`0` means no limit). **Add Sticker** sits next to the stickers below the canvas, or in the sticker panel on phones, and each sticker's thumbnail menu has **Clone Page** and **Delete Page**.
+
+A new sticker is a blank copy of the sticker the customer is on: same size and shape, the same locked template objects, none of their artwork. It joins the end of the pack and takes the next number, so "Sticker 4" adds "Sticker 5".
+
+The editor opens on the first sticker. Adding or removing past the limits shows the customer a short message. These limits don't apply to you in the dashboard, so you can build the design freely.
+
+### The number of stickers and your product page
+
+Print.App doesn't change prices, quantities or the cart. To tie the number of stickers to your product page, use two [connectors](/configuration/connectors):
+
+1. A **Page Clone** connector on the product option (or the quantity box) that holds the number of stickers. When the editor opens, it gives the customer that many stickers. If the customer changes the number while the editor is open, stickers are added, or the last ones are removed. When the stickers being removed have artwork, the customer is asked first.
+2. A **Page Count** connector on the field that should follow the editor, for example the quantity. Each time the customer adds or removes a sticker, the new count is sent to it, so your price updates.
+
+Both connectors can point at the same field. A saved project that a customer reopens keeps its stickers until the number is changed.
+
+## The print file
+
+You receive a vector PDF with one page per sticker, at the sticker's size. Each page has the artwork on the sticker's fill color, and the cut line as a vector stroke in your **CutLine Name** spot color, set to overprint.
