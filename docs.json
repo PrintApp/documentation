@@ -265,6 +265,13 @@
             ]
           },
           {
+            "group": "Stickers",
+            "pages": [
+              "tutorials/die-cut-sticker",
+              "tutorials/sticker-pack"
+            ]
+          },
+          {
             "group": "Gang sheets",
             "pages": [
               "gangsheet/tutorials/shopify-gang-sheet",

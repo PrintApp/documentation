@@ -1,0 +1,84 @@
+---
+title: "Tutorial: a sticker pack with shapes"
+sidebarTitle: "Sticker pack with shapes"
+description: "Sell stickers in packs: each sticker its own design and shape (circle, star, heart…), the artwork fitted inside, and the number of stickers kept in step with the quantity on your product page."
+---
+
+<Frame caption="What your customer gets: a pack where each sticker has its own shape.">
+  <img src="/images/tutorials/sticker-pack/01-customer.webp" />
+</Frame>
+
+Your customer designs several stickers in one order. Each sticker can be cut free-form around its artwork or as a shape they pick: a circle, a square, a star, a heart. The artwork is fitted inside the shape for them. **Add Sticker** adds the next one, and the quantity on your product page follows the number of stickers, so your price does too.
+
+You'll use the [Stickers Generator](/guides/designs/modules/stickers) module and two [connectors](/configuration/connectors). It takes about 15 minutes, starting from a sticker design like the one in [A die-cut logo sticker](/tutorials/die-cut-sticker).
+
+<Steps>
+  <Step title="Start from a sticker design">
+    Use a design with the **Stickers** module, at the size you sell, for example 10 × 10 cm. Each sticker in the pack is a page of this size.
+  </Step>
+
+  <Step title="Choose the shapes">
+    In the module's settings:
+
+    1. Under **Shapes Customers Can Pick**, switch on the shapes you sell. Here: *Free-form*, *Circle*, *Square*, *Rectangle*, *Star* and *Heart*.
+    2. Set **Shape** to the one a new sticker starts with: *Circle*.
+    3. Keep **Corner radius %** at *10*. It rounds the corners of the square and rectangle; *0* is sharp.
+    4. Keep **Users can change Margin** on, so customers see the shape buttons.
+
+    <Frame>
+      <img width="320" src="/images/tutorials/sticker-pack/02-settings.png" />
+    </Frame>
+
+    Each shape is the largest of its kind that fits the page, so a 10 × 10 cm design cuts a 10 cm circle or star. The **Margin** becomes the border the artwork keeps from the cut line.
+  </Step>
+
+  <Step title="Make it a pack">
+    Set **Stickers** to *Customer chooses*. Set **Fewest stickers** to *1* and **Most stickers** to *20* (*0* means no limit).
+
+    For a fixed pack, such as an 8-pack, choose *Fixed pack* and set **Stickers in pack** to *8* instead. Customers then can't add or remove stickers.
+  </Step>
+
+  <Step title="What customers see">
+    The shape buttons and the margin slider sit over the canvas. Picking a shape changes only the sticker they're on, and their artwork is scaled and centered to fit inside it, whole:
+
+    <Frame>
+      <img width="320" src="/images/tutorials/sticker-pack/03-shapes.png" />
+    </Frame>
+
+    Below the canvas, each sticker has a thumbnail, and **Add Sticker** adds a blank one at the end of the pack, with the same shape as the sticker they're on. On phones, **Add Sticker** is in the sticker panel instead.
+
+    <Frame>
+      <img src="/images/tutorials/sticker-pack/04-strip.png" />
+    </Frame>
+  </Step>
+
+  <Step title="Keep the quantity in step">
+    Print.App doesn't change your prices or the cart. Two connectors keep the number of stickers and the product page's quantity in step instead. In the dashboard, go to **Designs → More actions → Connectors** and click **Add a New Connector** (see [How to create a Connector](/configuration/connectors#how-to-create-a-connector)):
+
+    1. **Reading the quantity.** For **What should this connector do?**, choose *Repeat the first page*. For **Where does it live on your store?**, choose *Product Page Element*, and type your theme's quantity box under **Which element, exactly?**. On most Shopify themes, that is `input[name="quantity"]`.
+    2. **Sending the count back.** Add a second connector: *Report the page count*, on the same element.
+    3. **Attach both to the design**: click the design's **Configuration** gear, open the **Connectors** tab, and add them.
+
+    <Note>The dashboard says *Repeat the first page* is applied once, as the design loads. On a sticker pack it follows the quantity while the editor is open too.</Note>
+  </Step>
+
+  <Step title="Check it as a customer">
+    Save, and open the product with a quantity of *3*:
+
+    - the editor opens with 3 stickers, on the first one;
+    - pick a different shape on each one;
+    - click **Add Sticker**: a 4th appears, and the quantity changes to 4;
+    - set the quantity back to 2: the last stickers go. If they have artwork, you're asked first.
+
+    The order's print file has one page per sticker, each with its own cut line.
+  </Step>
+</Steps>
+
+## Why it works
+
+A sticker pack is a design whose pages are stickers. Each page remembers its own shape, and the module fits that page's artwork inside it, so a circle, a star and a free-form wordmark can share one order. The connectors carry one number both ways: the product page's quantity becomes the number of pages when the editor opens, and every page added or removed goes back as the new quantity.
+
+## Take it further
+
+- **Price by pack size:** put the connectors on a Print Options field or a dropdown instead of the quantity box. Name its choices with plain numbers, such as *8*, *16* and *24*: the connectors read and write the number of stickers. See [Connectors](/configuration/connectors).
+- **Every setting:** see the [Stickers Generator](/guides/designs/modules/stickers) guide.

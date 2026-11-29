@@ -1,0 +1,76 @@
+---
+title: "Tutorial: a die-cut logo sticker"
+sidebarTitle: "Die-cut logo sticker"
+description: "Sell custom die-cut stickers: your customer uploads a logo, the editor draws the cut line around it with a white border, and you receive a print file with a CutContour line your cutter reads."
+---
+
+<Frame caption="What your customer gets: their logo, with the cut line drawn around it.">
+  <img src="/images/tutorials/die-cut-sticker/01-customer.webp" />
+</Frame>
+
+Your customer uploads a logo or types a word, and the editor draws the cut line around it, with an even white border. They can make the border wider or narrower with a slider. You receive a PDF with the cut line as a vector stroke in a named spot color, ready for your cutter.
+
+You'll use the [Stickers Generator](/guides/designs/modules/stickers) module. It takes about 10 minutes in the PrintFx editor.
+
+<Steps>
+  <Step title="Start the sticker">
+    Create a design at the largest sticker you sell, for example 10 × 10 cm (see [Create a design](/guides/designs/create-a-design)). Leave it empty: the customer's logo is the sticker. You don't need bleed. The module removes it, because the cut line is the sticker's edge.
+  </Step>
+
+  <Step title="Add the Stickers module">
+    Click the **Design** tab on the left, click **Add a Module**, and choose **Stickers**.
+
+    <Frame>
+      <img width="320" src="/images/add-module-sticker.png" />
+    </Frame>
+
+    The page turns see-through: from now on only the sticker shows.
+  </Step>
+
+  <Step title="Set up the cut line">
+    In the module's settings:
+
+    1. Keep **Stickers** at *One sticker*, **Shape** at *Free-form*, and switch on only **Free-form** under **Shapes Customers Can Pick**. The cut line will follow the artwork.
+    2. Set **Margin** to *30*. That is the white border around the artwork, about 4.7 mm; each step is about 0.16 mm.
+    3. Set **CutLine Name** to the spot color name your cutter or RIP reads. Most read `cutcontour`, the default.
+    4. Keep **Fill Color** white. It is the sticker's background, under the artwork.
+
+    <Frame>
+      <img width="320" src="/images/tutorials/die-cut-sticker/02-settings.png" />
+    </Frame>
+
+    Add a text or a picture to the page to try it: the red cut line appears around it.
+  </Step>
+
+  <Step title="Let customers choose the border">
+    Switch on **Users can change Margin**. Customers get a **Sticker Margin** slider over the canvas, and the cut line follows it as they drag.
+
+    <Frame>
+      <img width="320" src="/images/tutorials/die-cut-sticker/03-margin.png" />
+    </Frame>
+  </Step>
+
+  <Step title="Letters with holes">
+    By default, the inside of an "O" or an "A" is cut out too. To cut only around the outside, switch on **Cut outer edge only**.
+  </Step>
+
+  <Step title="Check it as a customer">
+    Save the design, assign it to your sticker product as you would any design, and open the product as a customer:
+
+    - upload a logo with a transparent background, such as a PNG or SVG: the cut line follows its outline;
+    - upload a photo with a background: the cut line follows the photo's rectangle;
+    - drag **Sticker Margin**: the white border grows and shrinks.
+
+    Order it, and open the print file: the cut line is a stroke in your **CutLine Name** spot color, set to overprint, around the artwork on a white background.
+  </Step>
+</Steps>
+
+## Why it works
+
+The module traces everything on the page, as the customer sees it, and grows that outline by the margin. The cut line sits on that grown outline, so it follows the artwork at an even distance however the customer moves, resizes or replaces it. The print file keeps the line as a vector in a named spot color, which is how cutters and RIPs tell a cut from ink.
+
+## Take it further
+
+- **Shapes and packs:** let customers pick a circle, a star or a heart instead, and order several stickers at once. See [A sticker pack with shapes](/tutorials/sticker-pack).
+- **Every setting:** see the [Stickers Generator](/guides/designs/modules/stickers) guide.
+- **Cut lines for fixed shapes:** see [Cut and contour lines](/guides/solutions/cut-and-contour-lines).
