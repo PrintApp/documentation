@@ -18,7 +18,8 @@ For instance, if you have a TShirt color picker on your products page, you can h
 
 <Accordion title="Page Width & Height">
 The Page Width & Height connector captures and sets the size (width / height) of the design canvas in the editor.<br/>When the editor loads, it will capture the set width and height from your input fields and adjust the canvas size accordingly. If the user changes the width and height in the editor, it will send the new values back to your input fields, which can be used to adjust pricing. This is useful for variable-canvas products like Banners, Verhicle Decals, Bill Boards, and other Large prints.<br/>
-The value read from your field must be a plain number in the design's unit, such as `12`; a value like `12cm` is ignored. For a dropdown, that is the option's value, not the label the customer sees. A [Print Options](/print-options/introduction) size field works as it is, because it sends its unit along.
+The value read from your field can be a plain number in the design's unit, such as `12`, or a written size: `12cm`, `24x36`, `3" x 2"`, `3 × 6 ft` or `2-inch`. In a written size with two numbers, the first is the width and the second the height; a single number such as `2-inch` sets both. For a dropdown, that is the option's value, not the label the customer sees. A [Print Options](/print-options/introduction) size field works as it is, because it sends its unit along.<br/>
+On a dropdown of sizes, turn off sync, so a resize in the editor doesn't try to write a number back into it. On a [sticker pack](/guides/designs/modules/stickers#sticker-packs), every sticker takes the size.
 </Accordion>
 
 <Accordion title="Text Value">
@@ -73,6 +74,14 @@ A choice with no mapping lists every design on the product. The Template Filter 
 
 <Accordion title="Underlay Color">
 An Underlay color is used for products like TShirts and other apparelts where customers can select the color of the physical product. On your product page, you may have a set of color options that your customers can select. With this connector, you can pass the selected color to the editor and have it pre-select the color when it loads.
+</Accordion>
+
+<Accordion title="Sticker Shape">
+The Sticker Shape connector cuts every sticker or label in a design with the [Stickers module](/guides/designs/modules/stickers) to the shape the customer picked on your product page. One design then serves all your shapes, and with **Page Width & Height** connectors on the size, all your sizes too.<br/>
+
+To set it up, choose **Set the sticker shape** and point it at the shape option. Choices named Custom Shape (or Free-form, Die-cut, Contour), Circle (or Round), Square, Rectangle, Oval (or Ellipse), Triangle, Star, Hexagon, Diamond, Heart or Arrow are recognised by their wording, so most stores need no mappings. If yours are named differently, add a mapping per choice to `freeform`, `circle`, `square`, `rectangle`, `ellipse`, `triangle`, `star`, `hexagon`, `diamond`, `heart` or `arrow`.<br/>
+
+The shape applies when the editor opens and whenever the customer changes it; it replaces any shape the customer picked in the editor. A choice that names no shape leaves the design's own. Works in the PrintFx editor. See [One label design for every size and shape](/tutorials/label-sizes-and-shapes).
 </Accordion>
 
 </AccordionGroup>

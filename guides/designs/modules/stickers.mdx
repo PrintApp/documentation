@@ -1,12 +1,12 @@
 ---
 title: Stickers Generator
-description: "Die-cut and shaped stickers: a cut line traced from the artwork, shapes for customers to pick, and sticker packs."
+description: "Die-cut and shaped stickers and labels: a cut line traced from the artwork, shapes for customers to pick, artwork that runs past the cut, and sticker packs."
 ---
 
 The Stickers Generator module turns a design into a die-cut sticker. Your customers add texts, shapes, SVGs and images, and the editor draws the cut line for them: around the artwork, or along a shape they pick, such as a circle, a star or a heart. You can sell one sticker at a time, or packs where every sticker has its own design and shape. The print file carries the cut line as a spot color your cutter reads.
 
 <Tip>
-**You can try a demo [here](https://create.print.app/cid_m4iwTA).** Step by step: [a die-cut logo sticker](/tutorials/die-cut-sticker) and [a sticker pack with shapes](/tutorials/sticker-pack).
+**You can try a demo [here](https://create.print.app/cid_m4iwTA).** Step by step: [a die-cut logo sticker](/tutorials/die-cut-sticker), [a sticker pack with shapes](/tutorials/sticker-pack) and [one label design for every size and shape](/tutorials/label-sizes-and-shapes).
 </Tip>
 
 <Frame caption="A free-form sticker: the cut line follows the artwork at an even margin">
@@ -25,7 +25,7 @@ Shapes, sticker packs and **Cut outer edge only** are in the new editor. Stores 
 3. Set it up with the settings below. Add some texts, shapes or images to the page to see the cut line.
 4. Save the design, assign it to a product, and test it as a customer on your store.
 
-A sticker design has no bleed and a see-through page, so the sticker shows on its own, as it will be cut.
+A sticker design has no bleed and a see-through page, so the sticker shows on its own, as it will be cut. Labels printed from print-ready files work the other way, with bleed: see [Artwork that runs past the cut](#artwork-that-runs-past-the-cut).
 
 ## Settings
 
@@ -36,9 +36,11 @@ A sticker design has no bleed and a see-through page, so the sticker shows on it
 - **Margin**: the gap between the artwork and the cut line, as a number from 1 to 100. Each step is about 0.16 mm; the default, 30, is about 4.7 mm. On a free-form sticker it is the white border around the artwork; on a shape, it is the space the artwork keeps from the cut line.
 - **Users can change Margin**: shows customers the sticker panel on the canvas: the shape buttons, a margin slider, and on phones the **Add Sticker** button. Turn it off to keep the shape and margin as you set them.
 - **Stickers**: **One sticker**, a **Fixed pack**, or **Customer chooses**. See [Sticker packs](#sticker-packs).
+- **Artwork**: **Fits inside the cut** (the default) fits the artwork inside the cut line, whole, with no bleed: right for die-cut stickers. **Runs past the cut (bleed)** cuts the page to the shape and lets the artwork run past the cut by the design's bleed: right for labels printed from print-ready files. See [Artwork that runs past the cut](#artwork-that-runs-past-the-cut).
 - **Shape**: the shape a new sticker starts with. See [Shapes](#shapes).
-- **Corner radius %**: how round the corners of the square, rectangle, triangle and hexagon are, as a percentage of the shape's shorter side. `0` is sharp.
-- **Shapes Customers Can Pick**: the shapes offered to your customers. With fewer than two on, customers see no shape buttons and keep the starting shape.
+- **Corner radius** and **Corner radius in**: how round the corners of the square, rectangle, triangle and hexagon are. Give it as **% of the shorter side** (`10` rounds a 5 cm square's corners by 5 mm), or in the design's unit, such as `0.125` inches, to keep the same corner on every size. `0` is sharp.
+- **Stretch shapes to the page**: the oval, diamond, triangle, star, hexagon and heart fill the whole page instead of keeping their own proportions, so a 4 × 2 inch label cuts a 4 × 2 inch oval. Circles and squares stay round and square.
+- **Shapes Customers Can Pick**: the shapes offered to your customers. With fewer than two on, customers see no shape buttons and keep the starting shape (or the shape your [product page picks](#the-shape-and-size-from-your-product-page)).
 - **Cut outer edge only**: on free-form stickers, cut only around the outside of the artwork, with no cut lines around holes inside it, such as the inside of an "O".
 - **Remove Image background**: removes the background of a photo when a customer adds it. Only the classic editor uses this setting so far.
 - **CutLine Width**: the thickness of the cut line in pixels, as it shows in the editor and the file.
@@ -56,10 +58,10 @@ Customers pick a shape with one click, from the shapes you offer:
 | Circle, Square | The largest that fits the page, centered |
 | Rectangle | The page, with rounded corners |
 | Triangle, Star, Hexagon, Diamond, Heart | The largest that fits the page, centered |
-| Ellipse | A 3 : 2 oval, the largest that fits the page |
+| Ellipse | A 3 : 2 oval, the largest that fits the page; the whole page with **Stretch shapes to the page** |
 | Arrow | Pointing right, as wide as the page |
 
-A shape is the same size whatever the artwork: a 10 × 10 cm design cuts a 10 cm circle. The artwork is fitted inside it:
+A shape is the same size whatever the artwork: a 10 × 10 cm design cuts a 10 cm circle. With the artwork set to **Fits inside the cut**, the artwork is fitted inside it:
 
 - **Picking a shape** scales and centers the artwork so that it sits whole inside the shape, with the margin as its gap to the cut line. Nothing is cropped, and the customer doesn't have to resize anything. Changing the margin fits it again.
 - **Adding artwork that pokes out of the shape** moves and, if it must, shrinks the whole design just enough to fit again. It never grows it.
@@ -67,6 +69,28 @@ A shape is the same size whatever the artwork: a 10 × 10 cm design cuts a 10 cm
 - **Designs with locked objects are never refitted**, so a layout you fixed stays as you made it.
 
 On the canvas, the page outside the shape disappears and the cut line is drawn over the artwork, so the customer sees the sticker as it will be cut. The print file isn't clipped this way: it holds everything on the page, and the cut line marks the shape.
+
+## Artwork that runs past the cut
+
+Set **Artwork** to **Runs past the cut (bleed)** for labels and stickers that customers send as print-ready files, made to the label's size plus bleed. Each shaped sticker then becomes a [die-cut page](/guides/solutions/cut-and-contour-lines#1-die-cut-pages):
+
+- **The shape is the cut line.** The artwork shows out to the shape grown by the design's bleed, in a faded band past the cut, so backgrounds can run past it and no white slivers show after cutting.
+- **The bleed and the safe line come from the design's page.** In the **Page** panel, set the [Page Boundary](/guides/designs/design-pages) **Bleed Lines** (for example `0.125` inches) and **Margin Lines** for the safe area. The **Text Safety Margin** follows the shape.
+- **An upload fills the bleed box.** A customer's file is placed as large as fits in the label plus its bleed, and centered, so a print-ready file lands exactly. Nothing is cropped. When the shape or size changes, the artwork is placed again.
+- **Custom shapes** (Free-form) are still cut around the artwork.
+- **The cut line in the PDF** is the die-cut's: switch on **Render Dieline** in the design's [PDF profile](/guides/solutions/cut-and-contour-lines#1-die-cut-pages) to get it as a named spot color. **CutLine Name**, **CutLine Color** and **Fill Color** apply to free-form stickers only.
+
+The margin slider is hidden for shapes in this mode, since the cut is the shape.
+
+## The shape and size from your product page
+
+When your product page already asks for the label's size and shape, one design can serve all of them. You don't need a design for each size and shape:
+
+- **Size:** a **Page Width** and a **Page Height** [connector](/configuration/connectors) on the size option. Sizes written as `2x1`, `3" x 2"` or `2-inch` are read as they are. In a sticker pack, every sticker follows the size.
+- **Shape:** a **Sticker shape** connector on the shape option. Choices named Custom Shape, Circle, Square, Rectangle, Oval, Triangle, Star, Hexagon, Diamond, Heart or Arrow are recognised; every sticker in the design takes the shape. Turn on **Stretch shapes to the page** so an oval fills the label.
+- **Number of designs:** a **Page Clone** connector, with the module set to a **Fixed pack**. See [the number of stickers](#the-number-of-stickers-and-your-product-page).
+
+The editor opens on the size and shape the customer picked, and follows any change while it is open. See the tutorial [One label design for every size and shape](/tutorials/label-sizes-and-shapes).
 
 ## Sticker packs
 
@@ -98,3 +122,5 @@ Both connectors can point at the same field. A saved project that a customer reo
 ## The print file
 
 You receive a vector PDF with one page per sticker, at the sticker's size. Each page has the artwork on the sticker's fill color, and the cut line as a vector stroke in your **CutLine Name** spot color, set to overprint.
+
+With the artwork set to **Runs past the cut (bleed)**, each shaped sticker's page is its label size plus the bleed, with the artwork clipped to the shape grown by the bleed. The cut line is the die-cut's, from the design's PDF profile (**Render Dieline**).
