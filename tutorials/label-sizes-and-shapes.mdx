@@ -1,0 +1,86 @@
+---
+title: "Tutorial: one label design for every size and shape"
+sidebarTitle: "One label design, every size"
+description: "Sell labels in dozens of sizes and shapes from a single design: the product page's size and shape set the label, the customer's print-ready artwork runs past the cut, and you receive a die-cut PDF."
+---
+
+<Frame caption="What your customer gets: a 3 × 2 inch oval label, the artwork running past the dashed cut into the bleed.">
+  <img src="/images/tutorials/label-sizes/01-oval.webp" />
+</Frame>
+
+Your product page sells labels in many sizes (1 inch to 10 inches) and several shapes (circle, square, rectangle, oval, custom). That can mean hundreds of variations. Instead of a design for each one, you make **one** design. When the customer opens the editor, it takes the size and shape they picked on your product page and cuts the label to match. They upload their print-ready artwork, which fills the label with its bleed.
+
+You'll use the [Stickers Generator](/guides/designs/modules/stickers) module and four [connectors](/configuration/connectors). It takes about 20 minutes in the PrintFx editor.
+
+<Steps>
+  <Step title="Create the label design">
+    Create a design in inches at any label size, for example 2 × 1 inches (see [Create a design](/guides/designs/create-a-design)). The connectors resize it for each order, so the size you start with doesn't matter.
+
+    In the **Page** panel, set the [Page Boundary](/guides/designs/design-pages):
+
+    - **Bleed Lines**: `0.125`, so the artwork runs 1/8 inch past the cut.
+    - **Margin Lines**: `0.125`, the safe area that keeps text and logos away from the cut.
+
+    Leave the page empty: the customer's artwork is the label.
+  </Step>
+
+  <Step title="Add the Stickers module, set to bleed">
+    Click the **Design** tab on the left, click **Add a Module**, and choose **Stickers**. Then, in its settings:
+
+    1. **Stickers**: *Fixed pack*, with **Stickers in pack** at *1*. The product page sets the number of designs (step 4).
+    2. **Artwork**: *Runs past the cut (bleed)*. Each shape becomes a die-cut of the page, and the artwork runs past it by the bleed.
+    3. **Shape**: *Rectangle*, the shape the editor starts with before the product page says otherwise.
+    4. **Corner radius**: `0.125`, with **Corner radius in** set to *in*. Rectangles and squares get the same 1/8 inch corners at every size. Use *0* for sharp corners.
+    5. **Stretch shapes to the page**: on, so an oval fills the whole label, 3 × 2 inches on a 3 × 2 label.
+    6. **Shapes Customers Can Pick**: only *Free-form* on, so customers see no shape buttons. The product page decides the shape.
+    7. **Users can change Margin**: off.
+
+    <Frame>
+      <img width="320" src="/images/tutorials/label-sizes/02-settings.png" />
+    </Frame>
+  </Step>
+
+  <Step title="Connect the size and the shape">
+    In the dashboard, go to **Designs → More actions → Connectors** and click **Add a New Connector** (see [How to create a Connector](/configuration/connectors#how-to-create-a-connector)). Make three connectors, each on your product page's element:
+
+    1. **Size, width**: *Send the page width*, on the size option, for example `select[name="attribute_size"]`. Turn **sync** off.
+    2. **Size, height**: *Send the page height*, on the same option, with sync off.
+    3. **Shape**: *Set the sticker shape*, on the shape option, for example `select[name="attribute_shape"]`.
+
+    Size choices such as `2x1`, `3" x 2"` or `2-inch` are read as they are: the first number is the width, the second the height, and a single number sets both. Shape choices named Custom Shape, Circle, Square, Rectangle or Oval need no mappings.
+  </Step>
+
+  <Step title="Connect the number of designs">
+    If customers can order several different designs in one order, add a fourth connector: *Repeat the first page*, on the option that holds the number of designs. Each design is a label of its own, at the same size and shape.
+  </Step>
+
+  <Step title="Attach the connectors and assign the design">
+    Click the design's **Configuration** gear, open the **Connectors** tab, and add all four. Then, in **Products**, assign this one design to the product, with nothing per variant, so every size and shape opens it.
+  </Step>
+
+  <Step title="Check it as a customer">
+    Open the product, pick **Oval** and **3x2**, and open the editor:
+
+    - the label opens as a 3 × 2 inch oval, with the dashed cut line, the faded bleed band past it and the green safe line;
+    - upload a print-ready 3.25 × 2.25 inch file: it fills the bleed box exactly;
+    - close the editor, pick **Rectangle**, and open it again: the same label cuts as a rounded rectangle.
+
+    <Frame>
+      <img src="/images/tutorials/label-sizes/03-rectangle.webp" />
+    </Frame>
+  </Step>
+
+  <Step title="Get the cut line in the PDF">
+    The print file has the label at its size plus the bleed, with the artwork clipped to the shape grown by the bleed. To get the shape as a named cut line for your cutter, switch on **Render Dieline** in a [PDF profile](/guides/solutions/cut-and-contour-lines#1-die-cut-pages) and assign it to the design. If you cut with dies made for each size, you don't need it.
+  </Step>
+</Steps>
+
+## Why it works
+
+The design holds no size and no shape of its own. The connectors give it both when the editor opens: the size connectors resize the page, and the shape connector tells the Stickers module which shape to cut. With the artwork set to run past the cut, the page itself is cut to that shape: the artwork is clipped to the shape grown by the bleed, and the guides and safety checks follow the shape. A print-ready upload is placed into the bleed box, so the bleed it carries lands outside the cut.
+
+## Take it further
+
+- **Customers design in the editor too:** add text and graphics tabs, and keep the **Text Safety Margin** check on, so text close to the cut gets a warning.
+- **Other names for your options:** if your shapes are named differently ("Bubble", "Badge"), add a mapping per choice in the shape connector. See [Sticker Shape](/configuration/connectors).
+- **Every setting:** see the [Stickers Generator](/guides/designs/modules/stickers) guide.
