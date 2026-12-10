@@ -8,18 +8,20 @@ description: "The configurator speaks your customer's language, prints prices in
 Everything the configurator writes itself (*Summary*, *Add to cart*, *Drop
 your file here or click to browse*, validation messages, the tax lines) follows
 your store's language. Your option names, choices and help text come from your
-option set, so write them in your store's language.
+option set: write them in your store's main language, and
+[translate them](#translating-your-option-set) for your other languages.
 
 <Tabs>
 <Tab title="Shopify">
     The configurator follows the storefront language, with nothing to set up.
     It speaks **English, Danish, German, Spanish, French, Italian, Dutch,
-    Portuguese and Romanian**. Portuguese comes in both versions: Portugal
-    and Brazil. Storefronts in other languages show English.
+    Polish, Portuguese and Romanian**. Portuguese comes in both versions:
+    Portugal and Brazil. Storefronts in other languages show English.
 </Tab>
 <Tab title="WooCommerce">
     Translations for **Danish, German, Spanish, French, Italian, Dutch and
-    Romanian** ship with the plugin and follow the site language, including
+    Romanian** ship with the plugin (Polish and Portuguese arrive with the next
+    plugin update) and follow the site language, including
     regional variants such as German (Austria), German (Switzerland), formal
     Dutch and Mexican Spanish. Language packs from translate.wordpress.org
     take precedence when they exist.
@@ -39,6 +41,50 @@ option set, so write them in your store's language.
     ```
 </Tab>
 </Tabs>
+
+## Translating your option set
+
+A store in several languages can give each option set its texts in each
+language: option names, choices, descriptions, help text, tooltips, notes,
+units and placeholders. Customers see the language their storefront is in.
+
+1. In the option set builder, click **Translations**.
+2. Under **Add a language…**, pick one of your storefront's languages, such as
+   French or Polish. For a language not in the list, type its code (`ca`,
+   `sv-FI`) and click **Add**.
+3. Type each text in that language next to the original. Click **Preview in
+   French** (or the language you are working on) to see the result in the
+   preview. The language menu above the preview switches back to **As
+   written**.
+4. Publish (Shopify) or save (WooCommerce) as usual.
+
+How the translations behave:
+
+- **A text you leave empty** shows as written, so you can translate the most
+  visible texts first.
+- **The language follows the storefront**, so there is nothing to set up per
+  market or domain. One entry serves every region of its language: French
+  (`fr`) also covers French in Canada or Belgium. Add a regional entry (`pt-BR`
+  next to `pt-PT`) only where the wording differs.
+- **The cart line and the order** show the customer's choices in the
+  customer's language, as they chose them. Prices, rules and ids don't change,
+  so a translation never changes a price.
+- **Renaming or deleting** an option, choice or section in the builder takes
+  its translations along.
+- **WooCommerce**: with a multilingual plugin such as WPML or Polylang, the
+  configurator shows the language the visitor is browsing in.
+
+<Note>
+    On Shopify, the **Translate & Adapt** app translates your products, not
+    your option sets, so translate option texts in the builder instead. A
+    field that a [Shopify variant answers](/print-options/guides/fields#answered-by-a-shopify-variant)
+    still finds its choice when Translate & Adapt translates the variant's
+    value, as long as the choice's translation is written the same way.
+</Note>
+
+To translate in bulk, or with an AI assistant, export the option set as JSON
+and edit its `translations`; see
+[Translations in the JSON](/print-options/developers/option-set-json#translations).
 
 ## Prices in your store's format
 

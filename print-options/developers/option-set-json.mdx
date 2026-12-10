@@ -76,11 +76,12 @@ option set
 ├── version, productId, title, layout
 ├── pricing        currency, basePrice, setupFee, minimumPrice, lineQuantity
 ├── variants       an optional price matrix
-└── sections[]     id, title
-    └── fields[]   the questions: id, type, label, display, …
-        ├── priceModifiers[]   price rules while the field is shown
-        └── options[]          choices
-            └── priceModifiers[]   price rules while the choice is selected
+├── sections[]     id, title
+│   └── fields[]   the questions: id, type, label, display, …
+│       ├── priceModifiers[]   price rules while the field is shown
+│       └── options[]          choices
+│           └── priceModifiers[]   price rules while the choice is selected
+└── translations   optional: the texts in other languages
 ```
 
 The machine-readable [JSON Schema](https://options.print.app/builder/blueprint.schema.json)
@@ -297,6 +298,49 @@ Group rules with `all`, `any` or `not` (groups can nest). Operators are `eq`,
 another field's `id`, or `quantity`, `file.pages`, `file.colorPages`,
 `file.monoPages` or `file.status`.
 
+## Translations
+
+`translations` holds the option set's texts in other languages: by language
+code, then by the `id` of the section, field or choice they belong to. Write
+only what you translate; everything else shows as written.
+
+```json
+"translations": {
+  "fr": {
+    "sections": {
+      "paper": { "title": "Papier" }
+    },
+    "fields": {
+      "finish": {
+        "label": "Finition",
+        "helpText": "Le toucher de la carte",
+        "options": {
+          "matte": { "label": "Mat", "description": "Sans brillance" },
+          "gloss": { "label": "Brillant" }
+        }
+      },
+      "qty": { "label": "Quantité", "unit": "cartes" }
+    }
+  },
+  "pl": {
+    "fields": { "finish": { "label": "Wykończenie" } }
+  }
+}
+```
+
+| Under | Texts |
+| --- | --- |
+| `sections.<id>` | `title` |
+| `fields.<id>` | `label`, `helpText`, `tooltip`; `placeholder` (text fields); `unit` (quantity fields); `rowsLabel` (order tables); `body` (notes) |
+| `fields.<id>.options.<id>` | a choice's `label`, `description`, `tooltip` |
+| `fields.<id>.rows.<id>` | an order table row's `label`, `description`, `tooltip` |
+
+Language codes are the storefront's: `fr`, `pl`, `pt-BR`. The configurator
+takes the entry for the storefront's exact language, else its language alone
+(`fr` for `fr-CA`), else another region of the same language (`pt-PT` for a
+store whose Portuguese is `pt`). Translations never change ids, prices or
+rules.
+
 ## Rules the builder checks
 
 Import refuses JSON that breaks these, and says where:
@@ -319,7 +363,9 @@ Import refuses JSON that breaks these, and says where:
   field.
 
 Warnings, such as a quantity that changes nothing about the price, don't
-block an import; the builder lists them so you can decide.
+block an import; the builder lists them so you can decide. In `translations`,
+an id the option set doesn't have, a misspelt key (`"lable"`) or a language
+code that isn't one are warnings: that text simply isn't shown.
 
 <Note>
     - Price in your store's own currency (`pricing.currency`, such as `"USD"`).
