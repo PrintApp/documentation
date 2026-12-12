@@ -1,0 +1,55 @@
+---
+title: FAQs
+description: "Common questions about Photo Prints."
+---
+
+<AccordionGroup>
+    <Accordion title="How is this different from the Photo Print Module?">
+        The [Photo Print Module](/guides/designs/modules/photos-module) is
+        part of the classic editor: customers drag photos onto copies of
+        template pages, in sets. Photo Prints is its replacement for the
+        new editor: each photo is a print with its own size, crop and
+        copies, and you set it up with a form instead of template pages.
+    </Accordion>
+    <Accordion title="I use the Photo Print Module today. How do I move?">
+        Create a Photo prints design and turn each of your template pages
+        into a size (its width and height). A fixed number of sets becomes
+        **Fewest prints** and **Most prints** set to the same number. Then
+        assign the new design to the product. Orders already placed keep
+        opening as they were.
+
+        If your template pages carry decoration (a background, frames,
+        text), customers are designing, not just printing photos: use a
+        regular design with the [Page Selector](/guides/designs/modules/page-selector)
+        instead.
+    </Accordion>
+    <Accordion title="Can customers add text, stickers or backgrounds?">
+        No. Photo Prints prints photos as they are, with a crop, an optional
+        white border and copies. For designed prints use a regular design.
+    </Accordion>
+    <Accordion title="Why does my 6×4 print as 4×6?">
+        Prints turn to suit the photo, so a portrait photo prints portrait.
+        Customers can turn any print back with **Turn**.
+    </Accordion>
+    <Accordion title="Where do I set the price?">
+        On your product page, not in Photo Prints. Send **Total prints** to
+        the quantity (`po:quantity` with Print Options) and give the product
+        a price per print. See [Pricing](/photo-prints/pricing).
+    </Accordion>
+    <Accordion title="What happens to low-resolution photos?">
+        Below **Warn below (DPI)** the print is marked **May print soft**
+        and says how big it prints well; customers can still order it.
+        Below **Refuse below (DPI)** the print blocks the cart until it is
+        made smaller or removed. Set the refuse level to 0 to never block.
+    </Accordion>
+    <Accordion title="Is there a limit on how many photos an order can have?">
+        Only the ones you set: **Most prints** and **Most copies of one
+        print**. Customers can upload as many photos as they need.
+    </Accordion>
+    <Accordion title="Which platforms does it work on?">
+        Any platform where you use the new editor. To show the price in the
+        tray, the product page needs a price engine that reads the numbers
+        Photo Prints sends, such as Print Options on Shopify and
+        WooCommerce.
+    </Accordion>
+</AccordionGroup>

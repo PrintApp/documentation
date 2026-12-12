@@ -151,6 +151,18 @@
             ]
           },
           {
+            "group": "Photo Prints",
+            "pages": [
+              "photo-prints/introduction",
+              "photo-prints/getting-started",
+              "photo-prints/configuration",
+              "photo-prints/customer-flow",
+              "photo-prints/pricing",
+              "photo-prints/output",
+              "photo-prints/faqs"
+            ]
+          },
+          {
             "group": "Template Studio",
             "pages": [
               "template-studio/introduction",

@@ -1,0 +1,114 @@
+---
+title: Configuration
+description: "Every setting on the Photo prints form: sizes, bleed, custom sizes, grids, order limits, fit and border, quality, and what is sent to the product page."
+---
+
+A Photo prints design is set up with one form in the dashboard. Open it
+from **Designs**: **New Design Template → Photo prints** for a new one, or
+click an existing Photo prints design (its card shows a Photo prints badge
+instead of a page). Click **Create Design** for a new one, or **Save** for an existing one;
+customers get the
+change the next time they open it.
+
+## Title and unit
+
+| Setting | What it does |
+|---|---|
+| **Title** | The design's name in the dashboard. |
+| **Unit** | Inches, centimetres or millimetres, for every size and length on the form. Switching converts the values already there. |
+| **Bleed** | Added around every size, so a filled photo prints to the edge. 0 for none. |
+
+## Sizes
+
+The sizes customers pick from. Each has a **Name** (what customers see, such
+as *6×4* or *A4*), a **Width** and a **Height**. One is the **Default**:
+new photos land at that size.
+
+- You need at least one size.
+- Prints **turn to suit the photo**: a portrait photo on 6×4 prints as 4×6.
+  List each size once, in either direction.
+- **Add common sizes** adds the usual list for the unit: 6×4, 7×5, 10×8,
+  Square 8×8 and 12×8 in inches, or 15×10, 18×13, 25×20, Square 20×20 and
+  A4 in centimetres.
+
+### Custom size
+
+Switch on **Customers can type a custom size** to let customers enter
+their own width and height, starting at the photo's own shape.
+
+| Setting | What it does |
+|---|---|
+| **Smallest width**, **Smallest height** | The smallest custom size you print. |
+| **Largest width**, **Largest height** | The largest custom size you print. |
+| **Step** | Custom sizes round to this step, for example 0.5 in. 0 allows any size. |
+
+If you price custom sizes by area, send **Total print area** to your
+product page (see [Report to the product page](#report-to-the-product-page)).
+
+## Grids
+
+A grid puts several photos on one print, in rows and columns. Customers
+pick a grid like a size.
+
+<Frame>
+    <img alt="A grid on the Photo prints form, with its preview" src="/images/photo-prints/form-grids.png" />
+</Frame>
+
+| Setting | What it does |
+|---|---|
+| **Name** | What customers see. Left empty, it reads like *2×2 on 6×4*. |
+| **Rows**, **Columns** | How many photos the print holds, for example 2 × 2. |
+| **On size** | The size the grid prints at. The grid turns with the print. |
+| **Gap** | The space between photos. |
+| **Margin** | The space around the outside. With no margin, the outer photos run into the bleed. |
+
+A preview draws each grid. When a customer picks a grid for some photos,
+the photos fill grid prints in the order they were picked: 8 photos on
+"2×2 on 6×4" make 2 prints. A grid print with spaces left over is flagged
+for the customer, not refused.
+
+## Order
+
+| Setting | What it does |
+|---|---|
+| **Fewest prints** | The smallest order. Copies count. |
+| **Most prints** | The largest order, copies counted. 0 for no limit. |
+| **Most copies of one print** | The most copies a customer can set on one print. |
+
+Set **Fewest prints** and **Most prints** to the same number for a fixed
+pack, for example 20 prints. Customers outside the limits see what to
+change before they can add to the cart.
+
+## Fit, border and quality
+
+| Setting | What it does |
+|---|---|
+| **Photos start as** | **Fill the print** crops the photo to the print's shape. **Whole photo** keeps all of it, with white space around it. |
+| **Customers can switch Fill / Whole photo** | Lets customers change it, per print or for many at once. |
+| **Offer a white border** | Lets customers add a white border around their prints. |
+| **Border width** | The border's width, when it is offered. |
+| **Warn below (DPI)** | Prints under this resolution show **May print soft**. Customers can still order them. |
+| **Refuse below (DPI)** | Prints under this block the cart until they are made smaller or removed. 0 never refuses. |
+
+The resolution is checked per print, after the crop, at the print's size.
+A soft print also says how big that photo prints well, for example
+"prints well up to 5×7".
+
+## Report to the product page
+
+Photo Prints never prices anything. It sends numbers to your product page,
+which works out the price, and shows that price in the tray. Each target
+is a Print Options field (`po:quantity`, `po:price` or `po:<field>`) or a
+CSS selector of an input on your theme. Leave a target empty to send
+nothing.
+
+| Setting | What it sends |
+|---|---|
+| **Total prints** | The number of prints, copies counted. Usually `po:quantity`, or your theme's quantity box. |
+| **Number of photos** | How many different photos are in the order. Optional. |
+| **Total print area** | The sum of every print's area times its copies, in your unit squared. Optional, for prices by area. |
+| Per size and grid | The number of prints of each size or grid, each to its own target, for example `po:prints_6x4`. Optional. |
+| **Price shows at** | Where your product page shows its price: `po:price` for Print Options, or a CSS selector. The tray shows it to the customer. |
+
+The numbers are sent again after every change in the tray. See
+[Pricing](/photo-prints/pricing) for set-ups.

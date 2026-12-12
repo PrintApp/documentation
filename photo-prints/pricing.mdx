@@ -1,0 +1,64 @@
+---
+title: Pricing
+description: "Photo Prints counts; your product page prices. Send the number of prints, prints per size or the total area to Print Options or your theme, and show the price in the tray."
+---
+
+Photo Prints never prices anything. As customers change their order, it
+sends the numbers to your product page. Your price engine (Print Options,
+store variants or your theme) works out the price, and Photo Prints reads
+it back and shows it in the tray's summary.
+
+You choose where each number goes on the design's form, under
+[Report to the product page](/photo-prints/configuration#report-to-the-product-page).
+A target is a Print Options field (`po:quantity`, `po:price`,
+`po:<field>`) or a CSS selector of an input on your theme.
+
+## A price per print, cheaper in bulk
+
+The most common set-up, with [Print Options](/print-options/introduction):
+
+1. **Total prints** → `po:quantity`. The total, copies counted, becomes the
+   product's quantity.
+2. **Price shows at** → `po:price`.
+3. In the product's option set, a price per item with
+   [quantity tiers](/print-options/guides/quantities), for example $0.50 a
+   print, $0.40 from 25 and $0.30 from 100.
+
+A customer with 30 prints sees $12.00 in the tray, and the cart line is
+30 × $0.40.
+
+Without Print Options, send **Total prints** to your theme's quantity box
+(for example `input[name=quantity]`) and set **Price shows at** to the
+element that shows your price. Your store's own quantity pricing then
+applies.
+
+## Different prices per size
+
+Send the prints of each size or grid to its own field. Under **Report to
+the product page** each size and grid has a target, for example
+`po:prints_6x4` and `po:prints_10x8`. In Print Options, add a number field
+for each and price it per unit (see [Fields](/print-options/guides/fields)
+and [Formula pricing](/print-options/guides/formula-pricing)). Keep
+**Total prints** on `po:quantity` only if your price is per item;
+otherwise send it to a field of its own, or not at all.
+
+## Custom sizes by area
+
+When customers can type custom sizes, send **Total print area** (every
+print's area times its copies, in your unit squared) to a Print Options
+field and price per square inch or centimetre with a
+[formula](/print-options/guides/formula-pricing).
+
+## Fixed packs
+
+Set **Fewest prints** and **Most prints** to the same number, for example
+20, and sell the product at the pack price. Customers can't add to the cart
+until the order has exactly 20 prints, copies counted.
+
+## What the cart and the order get
+
+- One cart line per order, named after it (*8 prints: 8 × 6×4*), with a
+  preview.
+- The order's page count is the number of prints, copies counted, so a
+  Print Options price "per page" works as a price per print with no
+  extra set-up.

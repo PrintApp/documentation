@@ -1,0 +1,94 @@
+---
+title: Getting started
+description: "From nothing to a first photo order: create the Photo prints design, add your sizes and grids, connect the price, assign it to a product and test it."
+---
+
+This walkthrough gets 6×4, 7×5 and 10×8 prints selling on your store, with
+the price per print falling as customers order more. It assumes Print.App
+is installed on your platform (see [Installation](/installation) if not).
+
+<Steps>
+    <Step title="Turn on the new editor">
+        In the dashboard open **Settings** and switch on **Switch to new
+        Editor**. Photo Prints needs it; without it the design type is
+        greyed out.
+    </Step>
+    <Step title="Create the Photo prints design">
+        Go to **Designs**, open the folder you want it in, choose **New
+        Design Template** and pick **Photo prints**. A form opens instead of
+        the editor: a Photo prints design has no canvas to draw on.
+
+        Give it a title you'll recognise, such as *Photo prints*.
+    </Step>
+    <Step title="Add your sizes">
+        A new design starts with the common sizes for its **Unit**: 6×4,
+        7×5, 10×8, Square 8×8 and 12×8 in inches, or 15×10, 18×13, 25×20,
+        Square 20×20 and A4 in centimetres. Remove the ones you don't sell,
+        and **Add size** for each of yours: a name customers see, a width
+        and a height. Mark one as **Default**: new photos land at that size.
+
+        <Frame>
+            <img alt="Sizes on the Photo prints form" src="/images/photo-prints/form-sizes.png" />
+        </Frame>
+
+        You only need each size once. Prints turn to suit the photo, so 6×4
+        also prints as 4×6.
+
+        **Bleed** (0.125 in to start) is added around every size, so a
+        filled photo prints to the edge. Set it to 0 if you trim nothing.
+    </Step>
+    <Step title="Check the grid">
+        A new design also starts with one grid under **Grids**: several
+        photos on one print, for example 2 rows × 2 columns **on size** 6×4
+        with a small **gap** and **margin**. A preview draws each grid.
+        Change it, **Add grid** for more, or remove it if you only sell
+        single prints.
+    </Step>
+    <Step title="Check the order and quality rules">
+        The defaults suit most shops: at least 1 print, no most, up to 99
+        copies of one print, photos start as **Fill the print**, and prints
+        under 200 DPI are flagged **May print soft**. See
+        [Configuration](/photo-prints/configuration) for each setting.
+    </Step>
+    <Step title="Connect the price">
+        Photo Prints never prices anything. It sends the number of prints to
+        your product page and shows the price the page works out.
+
+        With [Print Options](/print-options/introduction), set:
+        - **Total prints** to `po:quantity`, so the total (copies counted)
+          becomes the product's quantity;
+        - **Price shows at** to `po:price`, so the tray shows Print Options'
+          price.
+
+        Then give the product's option set a price per print with
+        quantity tiers, for example $0.50 a print, $0.40 from 25 and $0.30
+        from 100. See [Pricing](/photo-prints/pricing) for other set-ups.
+    </Step>
+    <Step title="Save and assign it to a product">
+        Click **Create Design** (**Save** when you change it later). Then open **Product Mappings** (or your platform's
+        product page) and assign the design to the product, as for any
+        design. On the product page the button reads **Add your photos**.
+    </Step>
+    <Step title="Test as a customer">
+        Open the product on your store, click **Add your photos** and add a
+        few photos. Change a size, set copies, crop one print, and check
+        that the summary's price matches your tiers. Click **Submit**: back
+        on the product page the design field names the order, for example
+        *8 prints: 8 × 6×4*, with a preview. **Add to cart** adds it as
+        one line.
+
+        The order's PDF is in **Orders | Projects** in the dashboard, with
+        each print as a page at its size.
+    </Step>
+</Steps>
+
+## Next
+
+<CardGroup cols={2}>
+    <Card title="The customer's side" icon="images" href="/photo-prints/customer-flow">
+        The tray, the close-up, the checks before the cart.
+    </Card>
+    <Card title="The print file" icon="file-pdf" href="/photo-prints/output">
+        What the PDF holds and how copies print.
+    </Card>
+</CardGroup>
