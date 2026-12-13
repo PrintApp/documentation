@@ -78,6 +78,16 @@
     ]
   },
   {
+    "group": "Tables",
+    "pages": [
+      "api-reference/v2/tables/list-tables",
+      "api-reference/v2/tables/create-table",
+      "api-reference/v2/tables/get-table",
+      "api-reference/v2/tables/update-table",
+      "api-reference/v2/tables/delete-table"
+    ]
+  },
+  {
     "group": "Products",
     "pages": [
       "api-reference/v2/products/list-products",
@@ -95,6 +105,7 @@
       "api-reference/v2/projects/get",
       "api-reference/v2/projects/update-project",
       "api-reference/v2/projects/delete-project",
+      "api-reference/v2/projects/duplicate-project",
       "api-reference/v2/projects/get-project-content",
       "api-reference/v2/projects/apply-project-ops"
     ]
@@ -105,6 +116,18 @@
       "api-reference/v2/links/create-link",
       "api-reference/v2/links/get-link",
       "api-reference/v2/links/delete-link"
+    ]
+  },
+  {
+    "group": "Orders",
+    "pages": [
+      "api-reference/v2/orders/list-orders",
+      "api-reference/v2/orders/capture-order",
+      "api-reference/v2/orders/get-order",
+      "api-reference/v2/orders/get-order-link",
+      "api-reference/v2/orders/update-order-item",
+      "api-reference/v2/orders/get-personalise-settings",
+      "api-reference/v2/orders/update-personalise-settings"
     ]
   },
   {
