@@ -1,0 +1,34 @@
+---
+title: Webhooks
+description: "Each new order, and each change of its status, sent to your own system as signed JSON."
+---
+
+Webhooks send each new order, and each change of its status, to your own
+system, such as an ERP, an MIS or an automation tool.
+
+## Add a webhook
+
+In **Settings**, under **Webhooks**, click **Add a webhook**:
+
+| Field | What it is |
+| --- | --- |
+| **Name** | Yours, such as "Our ERP". |
+| **Address** | An `https` address. Private and local addresses are not accepted. |
+| **Which clients** | Pick clients to send only their orders. Pick none for every client, new ones too. |
+| **Sending** | Turn it off to pause the webhook without deleting it. |
+
+## What your system must do
+
+Answer with a `2xx` status within **5 seconds**. Anything else counts as
+failed.
+
+Each webhook shows whether it is **Working** and its last deliveries, so
+you can see what was sent and how your system answered.
+
+## Webhooks or a webhook printer
+
+| | Webhook | [Webhook printer](/portal/printers) |
+| --- | --- | --- |
+| **Sends** | Every new order and status change | An order you send to that printer |
+| **For** | Your own records and automation | A printer or system that makes the order |
+| **Clients** | The ones you pick | Products set to that printer |

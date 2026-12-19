@@ -1,0 +1,68 @@
+---
+title: Printers
+description: "Who you send orders to: by email, SFTP, FTP, S3, webhook or PrintTalk, or through Order Desk and ShipStation. Choose one per product, and change printers without moving a client."
+---
+
+Printers are who you send orders to. They bill you, never your client.
+You add them once, in **Settings**, under **Printers**, and choose one per
+product.
+
+<Frame>
+    <img alt="The Printers card in Settings: an SFTP hotfolder marked Default, and an S3 printer" src="/images/portal/printers.png" />
+</Frame>
+
+Your **Default** printer gets every product that does not name another
+one. To change it, or to edit or remove a printer, use the **...** menu on
+its row.
+
+## Printer types
+
+Click **Add a printer** and pick how they take orders:
+
+| Type | How the order arrives |
+| --- | --- |
+| **Email** | An email with a link to the order's page, where they download the print files and confirm, report a problem or mark it shipped. |
+| **SFTP** | Print files and the order uploaded to their server, such as a hotfolder. |
+| **FTP** | The same, over FTP. |
+| **S3** | Uploaded to a bucket in Amazon S3, or in an S3-compatible store such as Cloudflare R2. |
+| **Webhook** | The order sent as JSON to their address, with links to the print files. |
+| **PrintTalk** | A standard PrintTalk order, for print companies that take orders by API. |
+
+A printer that takes files, such as SFTP or S3, can also have an email
+address, so they hear when an order arrives.
+
+## Order Desk and ShipStation
+
+Click **Connect** next to **Add a printer** to send orders into an
+account you already use:
+
+- **Order Desk.** Orders you send to this printer go into your Order Desk
+  store. Tracking added there comes back and marks the order shipped. You
+  need your **Order Desk store ID** and **API key**, both in Order Desk
+  under **Store Settings**, on the **API** tab.
+- **ShipStation.** Orders appear in your ShipStation account, ready to
+  ship from your default Ship From location. The tracking of the label
+  you buy there comes back and marks the order shipped. You need an
+  **API key (V2)**, in ShipStation under **Settings**, **Account**, **API
+  Settings**.
+
+Keys go to Print.App's Order Desk or ShipStation connection, sealed. The
+portal page never keeps them.
+
+## PrintTalk
+
+PrintTalk is the print industry's standard for sending orders between
+systems. Print Portal sends **PrintTalk 2.2** orders, so one connection
+works with any print company that accepts the standard. For print
+companies with their own API instead, Print.App can add a translator in
+between, so your portal still speaks only the standard.
+
+For PrintTalk printers, fill in each product's **Print specs**: the
+printer's own product code is often enough, and the size, pages, sides,
+paper, finish, colour and binding let them make it without one.
+
+## Changing printers
+
+A product's printer is one setting, so you can move a product, or every
+product on your default printer, to a new printer without touching your
+clients or their designs.
