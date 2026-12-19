@@ -1,0 +1,69 @@
+---
+title: Order Desk
+description: "Send Print Portal orders into your Order Desk store, with print file links on each item. Tracking added in Order Desk comes back and marks the order shipped."
+---
+
+If you run fulfilment through [Order Desk](https://www.orderdesk.com),
+Print Portal can send orders straight into your Order Desk store. From
+there, your Order Desk rules route them to your printers and shipping as
+usual, and the tracking comes back to the portal.
+
+## Connect Order Desk
+
+1. In Order Desk, open **Store Settings** and the **API** tab. Copy your
+   **Store ID** and **API key**. Your Order Desk plan must include API
+   access.
+2. In Print Portal, open **Settings**. Under **Printers**, click
+   **Connect** and choose **Order Desk**.
+3. Fill in **Order Desk store ID** and **API key**. **Name** is optional
+   and defaults to *Order Desk*.
+4. Click **Connect**.
+
+The new printer shows *Orders go into your Order Desk store*. Choose it
+as the printer on the products that should go there, or make it your
+default printer.
+
+| If you see | It means |
+| --- | --- |
+| *Order Desk didn't accept that store ID and API key.* | Copy both again from the **API** tab. |
+| *This Order Desk plan has no API access.* | Upgrade the Order Desk plan, then connect again. |
+| *Order Desk couldn't be reached* | Try again in a few minutes. |
+
+Your key is kept sealed by Print.App's Order Desk connection. The portal
+page never keeps it.
+
+## The order in Order Desk
+
+When you press **Send to printer**, the order appears in Order Desk with:
+
+- **Source:** *Print Portal*, and the job number as the source ID.
+- **Ship to:** the delivery address. The last lines are read as the town,
+  state and postcode, so keep addresses in that order.
+- **Return address:** your business, so the parcel ships blind.
+- **Items:** the name, product code and quantity, at a price of 0. The
+  print specs (size, pages, sides, paper, weight, finish, colours,
+  binding) are item variations.
+- **Print files:** each item's `print_url` (and `print_url_2` and so on)
+  and file names, in the item's metadata.
+- **Order metadata:** the PO number, your account number and the note.
+
+Sending the same order again finds the order already in Order Desk rather
+than adding a second one.
+
+## What comes back
+
+The portal checks Order Desk every 5 minutes:
+
+| In Order Desk | In the portal |
+| --- | --- |
+| A shipment with a tracking number | The order is **Shipped**, with the tracking |
+| The order moves to another folder | A step with that folder's name |
+| The order is in **Canceled** | **Problem** |
+
+**Cancel order** in the portal moves the order to **Canceled** in Order
+Desk, unless it has already shipped.
+
+## Change or remove
+
+To change the store ID or key, remove the printer and connect Order Desk
+again. Removing the printer also ends the connection.

@@ -1,0 +1,73 @@
+---
+title: Email printer
+description: "Send orders to any printer by email. They download the print files from a page and tell you when they have it, if there is a problem, and when it has shipped."
+---
+
+The simplest printer: any print shop with an email address can take
+orders, with no account and no software.
+
+## Add an email printer
+
+In **Settings**, under **Printers**, click **Add a printer** and choose
+**Email, with a page for the files**.
+
+| Field | What it is |
+| --- | --- |
+| **Name** | Required. How you and your team see this printer. |
+| **Orders go to** | Required. The address they take orders at. |
+| **Your account number** | Optional. Shown on each order, if they gave you one. |
+
+## What the printer gets
+
+When you [send an order](/portal/printers#send-an-order), the printer
+gets an email:
+
+- **Subject:** *Order 1042 from* your business name.
+- **From:** your business name. **Reply-To** is the person who pressed
+  **Send to printer**, so their reply reaches you.
+- **Each item:** its name, pieces, size, pages, any note and the file
+  names.
+- **Deliver to:** the client, the unit, *Attn:* the person who ordered,
+  and the address.
+- **Download the print files:** a button to the order's page.
+
+The PDFs are also attached when they come to 10 MB or less in all.
+Larger files are only on the page. The page works for **60 days** and
+shows no prices.
+
+If you send the same order again, the email says *Updated: order 1042*
+and that it replaces the earlier one.
+
+## What comes back
+
+The order's page asks the printer to **Tell** you **how it's going**:
+
+| They click | What you see on the order | You get an email |
+| --- | --- | --- |
+| **We have it** | **Confirmed** | *Printer has order 1042* |
+| **There's a problem**, with what's wrong | **Problem**, with their words | *Printer has a problem with order 1042* |
+| **It has shipped**, with tracking if they have it | **Shipped**, with the tracking | *Printer shipped order 1042* |
+
+The email goes to whoever sent the order. When the printer opens the page,
+the order shows **Opened**.
+
+If the email bounces, the order shows **Didn't arrive**, goes back under
+**To send**, and the sender gets an email saying so. Check the address,
+then send it again.
+
+## Testing
+
+An email printer has no **Send a test**. To try it, place an order for a
+client and send it to the printer, or add a printer with your own email
+address first.
+
+## Limits
+
+A new business can email printers **20 times a day** for its first 30
+days. Write to hello@print.app to lift the limit.
+
+<Tip>
+    Printers that take files on a server, in a bucket or by webhook can
+    also get this email. Fill in **Orders go to** on that printer, and they
+    can answer from the same page.
+</Tip>

@@ -1,0 +1,76 @@
+---
+title: How it fits together
+description: "Your business, clients, units, seats, products, printers and orders: the words Print Portal uses and how they connect."
+---
+
+```mermaid
+flowchart LR
+    B[Your business] --> C1[Client]
+    B --> C2[Client]
+    C1 --> U[Units: brands, offices, branches]
+    U --> S[Seats: people and shared mailboxes]
+    C1 --> P[Products]
+    P --> D[Print.App design or their own file]
+    P --> PR[Printer]
+    S -- orders --> O[Order]
+    O --> PR
+```
+
+## Your business
+
+The business that runs the portals: a print reseller, a printer, or a
+brand running one for its own locations. You set it up once, in
+**Settings**:
+
+| Setting | What it does |
+| --- | --- |
+| **Business name** | Shown to your printers on the orders you send them. |
+| **Print.App Templates Store** | Where the designs for your clients' products come from. |
+| **Filecheck** | Lets people order with their own files, checked and fixed. |
+| **Your store** | Sends ready orders into your own Shopify or WooCommerce store. |
+| **Printers** | Who you send orders to. They bill you, never your client. |
+| **Webhooks** | Each new order, and each change of its status, sent to your own system. |
+
+The top menu has four parts: **Orders**, **Clients**, **Modules** and
+**Settings**.
+
+## Clients
+
+Each business you print for is a client, with its own closed portal. A
+client has five tabs:
+
+| Tab | What is on it |
+| --- | --- |
+| **People** | Units and seats: who can order, and for which office. See [People and units](/portal/clients/people). |
+| **Products** | What people can order, its design, prices and printer. See [Products](/portal/clients/products). |
+| **Data** | Details and lists that designs fill themselves in with. See [Details and lists](/portal/clients/data). |
+| **Order flow** | Approval, budgets, PO numbers and other steps. See [Order flow](/portal/order-flow). |
+| **Brand** | The client's name, logo and colour on their portal. See [Brand](/portal/clients/brand). |
+
+## Units and seats
+
+A **unit** is a part of the client, such as a brand, an office or a
+branch. Units can sit inside other units. A unit can have its own details,
+such as an office address, and uses the client's until it does.
+
+A **seat** is someone who can sign in and order: a person, or a shared
+mailbox for an office. Each seat has a role and belongs to one or more
+units.
+
+## Products
+
+A product is something the client's people can order: business cards, a
+yard sign, an event flyer. It has a design (or accepts their own file),
+prices per quantity, the units that can see it, and the printer that
+prints it.
+
+## Orders
+
+When someone orders, the order shows in **Orders** and moves through its
+progress:
+
+1. **Ordered**, and **Approved** if the client asks for approval.
+2. **With the printer**, once you send it.
+3. **Shipped**, when the printer marks it shipped.
+
+See [Orders](/portal/orders).
