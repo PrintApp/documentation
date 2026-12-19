@@ -1,0 +1,98 @@
+---
+title: Integrations
+description: "Everywhere a Print Portal order can go: printers by email, SFTP, FTP, S3 or webhook, PrintTalk print companies, Order Desk, ShipStation, your Shopify or WooCommerce store, and your own systems."
+---
+
+Print Portal does not print. Each order goes where you choose: to a
+printer you already use, to a print company's API, to the shipping tool
+you already work in, or into your own store. You set this up once, in
+**Settings**, and pick a printer per product.
+
+## Printers
+
+Where the print files go. Add them in **Settings**, under **Printers**.
+
+<CardGroup cols={3}>
+    <Card title="Email" icon="envelope" href="/portal/integrations/email">
+        An email with the files, and a page to say they have it or it has shipped.
+    </Card>
+    <Card title="SFTP and FTP" icon="server" href="/portal/integrations/sftp-ftp">
+        Print files and the order as JSON, uploaded to their server or hotfolder.
+    </Card>
+    <Card title="Amazon S3 and Cloudflare R2" icon="cloud" href="/portal/integrations/s3">
+        The same files and JSON, uploaded to a bucket.
+    </Card>
+    <Card title="Webhook printer" icon="code" href="/portal/integrations/webhook-printer">
+        The order as JSON to their address, with a page to download the files.
+    </Card>
+    <Card title="PrintTalk" icon="file-lines" href="/portal/integrations/printtalk">
+        The print industry's standard, for print companies that take orders by API.
+    </Card>
+</CardGroup>
+
+## Shipping and order tools
+
+Send orders into a tool you already use. Tracking comes back and marks
+the order shipped. Add them in **Settings**, under **Printers**, with
+**Connect**.
+
+<CardGroup cols={2}>
+    <Card title="Order Desk" icon="box" href="/portal/integrations/order-desk">
+        Orders go into your Order Desk store.
+    </Card>
+    <Card title="ShipStation" icon="truck" href="/portal/integrations/shipstation">
+        Orders appear in ShipStation, ready to ship.
+    </Card>
+</CardGroup>
+
+## Your store
+
+Put each client's ready orders into your own store, to invoice, ship and
+report there. Set it up in **Settings**, under **Your store**.
+
+<CardGroup cols={2}>
+    <Card title="Shopify" icon="shopify" href="/portal/integrations/shopify">
+        Payment-pending orders in the Shopify store behind your Print.App store.
+    </Card>
+    <Card title="WooCommerce" icon="wordpress" href="/portal/integrations/woocommerce">
+        On-hold orders in your WooCommerce store.
+    </Card>
+</CardGroup>
+
+## Designs, files and your own systems
+
+<CardGroup cols={3}>
+    <Card title="Print.App" icon="pen-ruler" href="/portal/integrations/print-app">
+        The design templates, the editor and the print PDFs.
+    </Card>
+    <Card title="Filecheck" icon="file-circle-check" href="/portal/integrations/filecheck">
+        Lets people order with their own files, checked and fixed.
+    </Card>
+    <Card title="Webhooks" icon="bolt" href="/portal/webhooks">
+        Every new order and status change, signed, to your own system.
+    </Card>
+</CardGroup>
+
+## Which one to use
+
+| You want | Use |
+| --- | --- |
+| A local printer to get orders without new software | [Email](/portal/integrations/email) |
+| Files to land in a printer's hotfolder | [SFTP and FTP](/portal/integrations/sftp-ftp) or [S3](/portal/integrations/s3) |
+| A print company's system to take the order and send back status | [PrintTalk](/portal/integrations/printtalk) |
+| To ship from a tool you already use | [Order Desk](/portal/integrations/order-desk) or [ShipStation](/portal/integrations/shipstation) |
+| To invoice clients from your store | [Shopify](/portal/integrations/shopify) or [WooCommerce](/portal/integrations/woocommerce) |
+| Your ERP or MIS to know about every order | [Webhooks](/portal/webhooks) |
+
+## Keys and passwords
+
+Passwords, keys and tokens you enter are stored encrypted and never shown
+again. An edit form shows **Kept. Type to change it.**; leave the field
+empty to keep what is stored.
+
+Every address must be on the internet. Local and private addresses, such
+as `localhost` or `192.168.x.x`, are refused, and webhook, PrintTalk, R2
+and WooCommerce addresses must use `https`.
+
+Only owners and managers can change integrations. Other people on your
+team can see them.

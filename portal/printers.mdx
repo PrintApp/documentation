@@ -11,55 +11,88 @@ product.
     <img alt="The Printers card in Settings: an SFTP hotfolder marked Default, and an S3 printer" src="/images/portal/printers.png" />
 </Frame>
 
-Your **Default** printer gets every product that does not name another
-one. To change it, or to edit or remove a printer, use the **...** menu on
-its row.
-
 ## Printer types
 
-Click **Add a printer** and pick how they take orders:
+Click **Add a printer** and pick how they take orders, or **Connect** to
+send orders into a tool you already use.
 
-| Type | How the order arrives |
+<CardGroup cols={2}>
+    <Card title="Email" icon="envelope" href="/portal/integrations/email">
+        An email with the files and a page to answer. Any printer can take it.
+    </Card>
+    <Card title="SFTP and FTP" icon="server" href="/portal/integrations/sftp-ftp">
+        Files and the order as JSON, into their server or hotfolder.
+    </Card>
+    <Card title="Amazon S3 and Cloudflare R2" icon="cloud" href="/portal/integrations/s3">
+        Files and the order as JSON, into a bucket.
+    </Card>
+    <Card title="Webhook printer" icon="code" href="/portal/integrations/webhook-printer">
+        The order as JSON to their address.
+    </Card>
+    <Card title="PrintTalk" icon="file-lines" href="/portal/integrations/printtalk">
+        The industry standard, with status and tracking back by API.
+    </Card>
+    <Card title="Order Desk" icon="box" href="/portal/integrations/order-desk">
+        Into your Order Desk store. Tracking comes back.
+    </Card>
+    <Card title="ShipStation" icon="truck" href="/portal/integrations/shipstation">
+        Into ShipStation, ready to ship. Tracking comes back.
+    </Card>
+</CardGroup>
+
+| | Answers come back | Tried again if it fails | Send a test |
+| --- | --- | --- | --- |
+| [Email](/portal/integrations/email) | From the order's page | Send again | No |
+| [SFTP and FTP](/portal/integrations/sftp-ftp) | With **Orders go to** | Send again | Yes |
+| [S3 and R2](/portal/integrations/s3) | With **Orders go to** | Send again | Yes |
+| [Webhook printer](/portal/integrations/webhook-printer) | With **Orders go to** | Send again | Yes |
+| [PrintTalk](/portal/integrations/printtalk) | By API | Automatically, 3 tries | Yes |
+| [Order Desk](/portal/integrations/order-desk) | Tracking, every 5 minutes | Automatically, 3 tries | Yes |
+| [ShipStation](/portal/integrations/shipstation) | Tracking, every 5 minutes | Automatically, 3 tries | Yes |
+
+You can have up to 50 printers. The first one you add is your
+**Default**: it gets every product that does not name another printer.
+Each printer's **...** menu has **Edit printer**, **Send a test**, **Make
+it the default printer** and **Remove**.
+
+## Choose a printer per product
+
+Each product has a **Printer** field. It starts as **The default printer**;
+pick another to send that product elsewhere. See
+[Products](/portal/clients/products).
+
+## Send an order
+
+Orders never go to a printer on their own. On a ready order, press
+**Send to printer**:
+
+1. Each item shows **Printer for** that item, set from its product. Change
+   it for this order if you like.
+2. Add a **Note for the printer** if needed. Every printer on the order
+   sees it.
+3. Click **Send**.
+
+Items for the same printer travel together. The portal copies each item's
+print PDF, named such as `1042-1 Business cards.pdf`, from Print.App or
+Filecheck. A file over 300 MB can't be sent.
+
+The order's **Sent to** panel shows each printer and how it's going:
+
+| State | Means |
 | --- | --- |
-| **Email** | An email with a link to the order's page, where they download the print files and confirm, report a problem or mark it shipped. |
-| **SFTP** | Print files and the order uploaded to their server, such as a hotfolder. |
-| **FTP** | The same, over FTP. |
-| **S3** | Uploaded to a bucket in Amazon S3, or in an S3-compatible store such as Cloudflare R2. |
-| **Webhook** | The order sent as JSON to their address, with links to the print files. |
-| **PrintTalk** | A standard PrintTalk order, for print companies that take orders by API. |
+| **Sending** | On its way. |
+| **Sent** | Delivered. |
+| **Opened** | The printer opened the order's page. |
+| **Didn't arrive** | The email bounced. |
+| **Not sent** | It failed. The reason is shown; fix it and send again. |
+| **Replaced** | A later send replaced it. |
+| **Confirmed** | The printer has it. |
+| **Problem** | The printer reported a problem. |
+| **Shipped** | The printer shipped it, with tracking if given. |
 
-A printer that takes files, such as SFTP or S3, can also have an email
-address, so they hear when an order arrives.
-
-## Order Desk and ShipStation
-
-Click **Connect** next to **Add a printer** to send orders into an
-account you already use:
-
-- **Order Desk.** Orders you send to this printer go into your Order Desk
-  store. Tracking added there comes back and marks the order shipped. You
-  need your **Order Desk store ID** and **API key**, both in Order Desk
-  under **Store Settings**, on the **API** tab.
-- **ShipStation.** Orders appear in your ShipStation account, ready to
-  ship from your default Ship From location. The tracking of the label
-  you buy there comes back and marks the order shipped. You need an
-  **API key (V2)**, in ShipStation under **Settings**, **Account**, **API
-  Settings**.
-
-Keys go to Print.App's Order Desk or ShipStation connection, sealed. The
-portal page never keeps them.
-
-## PrintTalk
-
-PrintTalk is the print industry's standard for sending orders between
-systems. Print Portal sends **PrintTalk 2.2** orders, so one connection
-works with any print company that accepts the standard. For print
-companies with their own API instead, Print.App can add a translator in
-between, so your portal still speaks only the standard.
-
-For PrintTalk printers, fill in each product's **Print specs**: the
-printer's own product code is often enough, and the size, pages, sides,
-paper, finish, colour and binding let them make it without one.
+The order is **Sent** once every item is with a printer, and **Shipped**
+once every printer on it has shipped. Until then it shows how many have.
+Use **Send the rest** or **Send again** to send more.
 
 ## Changing printers
 

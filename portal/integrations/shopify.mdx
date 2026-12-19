@@ -1,0 +1,87 @@
+---
+title: Shopify
+description: "Put each client's ready Print Portal orders into your Shopify store as payment-pending orders, so you invoice, ship and report there. Fulfilment and cancellation follow the portal."
+---
+
+If you sell on Shopify, Print Portal can put each client's ready orders
+into your Shopify store, as payment-pending orders for that client. You
+then invoice, ship and report on them there, with your other orders.
+
+This is separate from printers: the order still goes to the printer on
+each product when you send it.
+
+## Before you start
+
+Shopify orders go through the Print.App app on your store, so there are
+no keys to copy:
+
+1. Your Print.App store must be the one installed on your Shopify store.
+2. That Print.App store must be connected to the portal, under
+   **Settings**, **Print.App Templates Store**. See
+   [Print.App](/portal/integrations/print-app).
+
+## Connect
+
+1. In **Settings**, under **Your store**, click **Connect Shopify**.
+2. The card shows *Connected to* your store, with its currency.
+3. To let the portal mark orders fulfilled, click **Approve in Shopify**
+   on the card and approve the extra permission. Orders still go in
+   without it; they just aren't marked fulfilled.
+
+| If you see | It means |
+| --- | --- |
+| *Connect your Print.App store first.* | Connect it under **Print.App Templates Store**. |
+| *Your Print.App store isn't a Shopify store.* | Install the Print.App app on your Shopify store, or use [WooCommerce](/portal/integrations/woocommerce). |
+
+One store can be connected per business.
+
+## Choose which clients
+
+On each client's **Order flow** tab, under **Orders into** your store:
+
+- **Send this client's orders to your store** is on by default. Turn it
+  off for clients you invoice elsewhere.
+- **Billing email** is the customer in Shopify. Leave it empty to use the
+  email of whoever ordered.
+
+## The order in Shopify
+
+An order goes in once it is ready: placed, and approved where the client
+asks for approval. In Shopify it has:
+
+- **Payment:** pending, so you collect it with your usual invoice or
+  payment terms.
+- **Customer:** the billing email, added or updated, and tagged
+  `print-portal`.
+- **Tags:** `print-portal`, and the source *Print Portal*.
+- **Items:** one line per item, titled such as *Business cards × 250*,
+  at the item's total, taxable and needing shipping, with the order's
+  field values and note as line properties.
+- **PO number**, if the client gave one.
+- **Note:** *Print Portal order 1042 for* the client, who ordered it and
+  where it goes.
+- **Additional details:** a link to the portal order, who ordered it and
+  their unit.
+
+Shopify sends your client no email about these orders.
+
+## Shipped and cancelled
+
+- When the order ships in the portal, it is marked **fulfilled** in
+  Shopify with the tracking, without emailing the customer. This needs the
+  permission from **Approve in Shopify**.
+- When it is cancelled in the portal, it is cancelled in Shopify and
+  restocked, with the staff note *Cancelled in Print Portal*.
+
+## When something fails
+
+Each step is tried 3 times. If it still fails, the order in the portal
+shows *This order didn't go into your store* (or *wasn't marked
+fulfilled*, or *wasn't cancelled*) with the reason and **Try again**. An
+order that went in shows the tag **Store** with your store's name and
+**Open it in your store**.
+
+## Disconnect
+
+On the **Your store** card, disconnect to stop new orders going in.
+Orders already in Shopify stay as they are.

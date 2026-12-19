@@ -14,21 +14,98 @@ In **Settings**, under **Webhooks**, click **Add a webhook**:
 | --- | --- |
 | **Name** | Yours, such as "Our ERP". |
 | **Address** | An `https` address. Private and local addresses are not accepted. |
+| **Tell it of** | **New orders**, **Status changes**, or both. |
+| **Authentication header** | Optional. A **Header name** and **Header value** sent with every delivery. The value is stored encrypted. |
 | **Which clients** | Pick clients to send only their orders. Pick none for every client, new ones too. |
 | **Sending** | Turn it off to pause the webhook without deleting it. |
 
+You can have up to 10 webhooks.
+
+## What is sent
+
+A `POST` with a JSON body:
+
+```json
+{
+  "id": "...",
+  "type": "order.placed",
+  "created": "...",
+  "data": { ... }
+}
+```
+
+`created` is when the event happened. `data` is the order:
+
+| Field | What it is |
+| --- | --- |
+| `no` | The order number, such as `1042`. |
+| `status` | Its status now. |
+| `from` | `order.status` only: its status before. |
+| `at` | When it happened. |
+| `client` | The client's `id` and `name`. |
+| `unit`, `seat` | The unit and person it was ordered for. |
+| `by`, `placedBy` | Who ordered it, and who placed it for them, if someone else did. |
+| `po` | The PO or cost-centre number, if asked. |
+| `lines` | Each item: its product, kind, name, quantity, price, note, field values and file names. |
+| `total`, `currency` | The order's total. |
+| `address`, `note` | Where it goes, and the note. |
+| `log` | What has happened to it so far. |
+
+| `type` | When |
+| --- | --- |
+| `order.placed` | A new order is placed. |
+| `order.status` | Its status changes. |
+| `ping` | You click **Send a test**. |
+
+The body has no file links and nothing about which printer has the
+order. For the files, use a [printer](/portal/printers).
+
+### Headers
+
+| Header | What it is |
+| --- | --- |
+| `Portal-Event` | The `type`, such as `order.placed`. |
+| `Portal-Delivery` | The delivery's ID. It is the same on every retry, so you can ignore repeats. |
+| `Portal-Signature` | `t=<unix time>,v1=<signature>` |
+
+### Check the signature
+
+The signature is an HMAC-SHA256, in hex, of the time, a dot and the raw
+body (`<t>.<body>`), keyed with your webhook's **signing secret**. Find
+the secret in the webhook's **...** menu under **Show signing secret**.
+
+```js Node.js
+import crypto from 'node:crypto';
+
+function verify(rawBody, header, secret) {
+  const parts = Object.fromEntries(header.split(',').map(p => p.split('=')));
+  const expected = crypto.createHmac('sha256', secret)
+    .update(`${parts.t}.${rawBody}`).digest('hex');
+  const fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;
+  const given = Buffer.from(parts.v1 || '');
+  return fresh && given.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(expected), given);
+}
+```
+
+**New signing secret** replaces it. The old secret stops working at once.
+
 ## What your system must do
 
-Answer with a `2xx` status within **5 seconds**. Anything else counts as
-failed.
+Answer with a `2xx` status within **5 seconds**. A `5xx`, a `429`, no
+answer or a network error is tried again, 3 tries in all. Any other
+answer is final.
 
-Each webhook shows whether it is **Working** and its last deliveries, so
-you can see what was sent and how your system answered.
+Deliveries run in the background, so a slow or failing webhook never
+holds up an order. **Recent deliveries** shows the last 20, with what was
+sent and how your system answered. **Send a test** sends a `ping`.
 
 ## Webhooks or a webhook printer
 
-| | Webhook | [Webhook printer](/portal/printers) |
+| | Webhook | [Webhook printer](/portal/integrations/webhook-printer) |
 | --- | --- | --- |
 | **Sends** | Every new order and status change | An order you send to that printer |
 | **For** | Your own records and automation | A printer or system that makes the order |
 | **Clients** | The ones you pick | Products set to that printer |
+| **Signed** | Yes | No, use its header instead |
+| **Files** | No | A page to download them |

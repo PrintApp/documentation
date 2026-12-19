@@ -203,10 +203,37 @@
             ]
           },
           {
-            "group": "Sending orders",
+            "group": "Integrations",
             "pages": [
-              "portal/printers",
-              "portal/your-store",
+              "portal/integrations/overview",
+              {
+                "group": "Printers",
+                "pages": [
+                  "portal/printers",
+                  "portal/integrations/email",
+                  "portal/integrations/sftp-ftp",
+                  "portal/integrations/s3",
+                  "portal/integrations/webhook-printer",
+                  "portal/integrations/printtalk"
+                ]
+              },
+              {
+                "group": "Shipping tools",
+                "pages": [
+                  "portal/integrations/order-desk",
+                  "portal/integrations/shipstation"
+                ]
+              },
+              {
+                "group": "Your store",
+                "pages": [
+                  "portal/your-store",
+                  "portal/integrations/shopify",
+                  "portal/integrations/woocommerce"
+                ]
+              },
+              "portal/integrations/print-app",
+              "portal/integrations/filecheck",
               "portal/webhooks"
             ]
           },

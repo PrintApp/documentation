@@ -1,0 +1,59 @@
+---
+title: Amazon S3 and Cloudflare R2
+description: "Upload each order's print files and its details as JSON to an Amazon S3 bucket, or to an S3-compatible store such as Cloudflare R2."
+---
+
+An S3 printer uploads each order to a bucket, in Amazon S3 or in any
+S3-compatible store such as Cloudflare R2. It suits printers and
+fulfilment partners that pick up work from cloud storage.
+
+## Add an S3 printer
+
+In **Settings**, under **Printers**, click **Add a printer** and choose
+**Amazon S3 or S3-compatible bucket**.
+
+| Field | What it is |
+| --- | --- |
+| **Name** | Required. How you and your team see this printer. |
+| **Bucket** | Required. The bucket's name. |
+| **Region** | The bucket's region. Default: `us-east-1`. |
+| **Access key ID** | Required. |
+| **Secret access key** | Required. Stored encrypted and never shown again. |
+| **Endpoint** | Only for an S3-compatible store, such as Cloudflare R2. Leave it empty for Amazon S3. It must start with `https://`. |
+| **Folder** | Where each order's files go, with the [same tokens](/portal/integrations/sftp-ftp#folder-tokens) as SFTP. Empty: `orders/{orderNo}`. |
+| **Orders go to** | Optional. With an address, they also get the [email](/portal/integrations/email), with its page to answer. |
+| **Your account number** | Optional. Shown on each order. |
+
+Give the key permission to write objects to the bucket (`s3:PutObject`).
+It needs nothing else.
+
+### Cloudflare R2
+
+1. In Cloudflare, under **R2**, create an API token with **Object Read &
+   Write** for the bucket.
+2. Set **Endpoint** to your account's S3 address,
+   `https://<account-id>.r2.cloudflarestorage.com`.
+3. Set **Region** to `auto`.
+4. Paste the token's **Access Key ID** and **Secret Access Key**.
+
+## What is uploaded
+
+The same as an SFTP printer: one PDF per item, named such as
+`1042-1 Business cards.pdf`, and the order as `1042.json`, under the
+folder. See [what is uploaded](/portal/integrations/sftp-ftp#what-is-uploaded)
+for the JSON.
+
+## When it is sent, and what comes back
+
+Files go when you press **Send to printer**, with one try. If the upload
+fails, the order shows **Not sent** and why; send it again once fixed.
+
+A bucket can't answer. With **Orders go to** filled in, the printer can
+mark the order **Confirmed**, **Problem** or **Shipped** from the email's
+page.
+
+## Send a test
+
+From the printer's **...** menu, click **Send a test**. It uploads the
+sample order `TEST-1001`, and shows *The sample order arrived* with the
+bucket and folder, or *That didn't work* with the reason.

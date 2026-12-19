@@ -1,0 +1,66 @@
+---
+title: WooCommerce
+description: "Put each client's ready Print Portal orders into your WooCommerce store as on-hold orders, so you invoice, ship and report there. Fulfilment and cancellation follow the portal."
+---
+
+If you sell on WooCommerce, Print Portal can put each client's ready
+orders into your store, as on-hold, unpaid orders for that client. You
+then invoice, ship and report on them there, with your other orders.
+
+This is separate from printers: the order still goes to the printer on
+each product when you send it.
+
+## Connect
+
+1. In **Settings**, under **Your store**, click **Connect WooCommerce**.
+2. Enter **Your store's address**, starting with `https://`, and click
+   **Continue**.
+3. WooCommerce opens its approval screen. Sign in if asked, and approve
+   **Print Portal** with **read and write** access.
+4. You come back to the portal, and the card shows *Connected to* your
+   store, with its currency.
+
+WooCommerce sends the keys straight to the portal, where they are stored
+encrypted. Finish the approval within 15 minutes. If you see
+*WooCommerce didn't send the keys*, connect again.
+
+Your store must be reachable on the internet over `https`. One store can
+be connected per business.
+
+## Choose which clients
+
+On each client's **Order flow** tab, under **Orders into** your store:
+
+- **Send this client's orders to your store** is on by default.
+- **Billing email** is the customer in WooCommerce. Leave it empty to use
+  the email of whoever ordered.
+
+## The order in WooCommerce
+
+An order goes in once it is ready: placed, and approved where the client
+asks for approval. In WooCommerce it is:
+
+- **On hold** and not paid, so you collect it with your usual invoice.
+- **Billed to** the client as the company, at the billing email.
+- One line per item, titled such as *Business cards × 250*, at the item's
+  total.
+- With the portal order, the PO number and who ordered it in the order's
+  details, and a private note.
+
+## Shipped and cancelled
+
+- When the order ships in the portal, it is set to **Completed** in
+  WooCommerce, with the note *Shipped:* and the tracking.
+- When it is cancelled in the portal, it is set to **Cancelled**.
+
+## When something fails
+
+Each step is tried 3 times. If it still fails, the order in the portal
+shows *This order didn't go into your store* (or *wasn't marked
+fulfilled*, or *wasn't cancelled*) with the reason and **Try again**.
+
+## Disconnect
+
+On the **Your store** card, disconnect to stop new orders going in.
+Orders already in WooCommerce stay as they are. You can also revoke the
+key in WooCommerce under **Settings**, **Advanced**, **REST API**.

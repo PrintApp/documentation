@@ -1,0 +1,65 @@
+---
+title: ShipStation
+description: "Send Print Portal orders into ShipStation, ready to ship from your default Ship From location. The tracking of the label you buy comes back and marks the order shipped."
+---
+
+If you ship from [ShipStation](https://www.shipstation.com), Print Portal
+can put each order you send there, ready to ship, with links to its print
+files. When you buy the label, the tracking comes back to the portal.
+
+## Connect ShipStation
+
+1. In ShipStation, make sure you have a **Ship From** location. Orders
+   ship from your default one.
+2. Under **Settings**, **Account**, **API Settings**, create an **API key
+   (V2)** and copy it.
+3. In Print Portal, open **Settings**. Under **Printers**, click
+   **Connect** and choose **ShipStation**.
+4. Paste the key into **API key (V2)** and click **Connect**.
+
+Choose the new printer on the products that should go there, or make it
+your default printer.
+
+| If you see | It means |
+| --- | --- |
+| *ShipStation didn't accept that API key. Use a V2 key.* | Create a V2 key; older V1 keys don't work. |
+| *Add a Ship From location in ShipStation first, then connect again.* | Add one in ShipStation, then connect again. |
+
+Your key is kept sealed by Print.App's ShipStation connection. The portal
+page never keeps it.
+
+## The order in ShipStation
+
+When you press **Send to printer**, a pending shipment and its order
+appear in ShipStation, under **Orders**, from your default warehouse:
+
+- **Items:** the name, quantity, the product code as the SKU, and the
+  print specs (size, pages, sides, paper, weight, finish, binding) as
+  options.
+- **Internal notes:** the order note, the PO number, *From* your business,
+  and *Print files:* with a link to each file.
+- **Ship to:** the delivery address, without address validation.
+
+<Warning>
+    ShipStation needs the town and postcode on the address's last line,
+    such as `Leeds LS1 1AA` or `Bayview CA 94000`. An address without them
+    is refused, and the order shows why. Keep client and unit addresses in
+    that order.
+</Warning>
+
+## What comes back
+
+The portal checks ShipStation every 5 minutes:
+
+| In ShipStation | In the portal |
+| --- | --- |
+| Awaiting shipment | A step, **Awaiting Shipment** |
+| A label is bought | A step, **Label Bought**, then **Shipped** with the tracking |
+| The shipment is cancelled | **Problem** |
+
+**Cancel order** in the portal cancels the shipment, unless a label has
+been bought. Void the label in ShipStation first.
+
+## Change or remove
+
+To use another key, remove the printer and connect ShipStation again.
