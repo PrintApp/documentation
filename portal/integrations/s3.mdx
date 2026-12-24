@@ -24,8 +24,30 @@ In **Settings**, under **Printers**, click **Add a printer** and choose
 | **Orders go to** | Optional. With an address, they also get the [email](/portal/integrations/email), with its page to answer. |
 | **Your account number** | Optional. Shown on each order. |
 
-Give the key permission to write objects to the bucket (`s3:PutObject`).
-It needs nothing else.
+### The permission it needs
+
+The portal only adds files, so the key needs `s3:PutObject` on the bucket
+and nothing else. In AWS:
+
+1. In **IAM**, create a user for the portal, without access to the console.
+2. Give it this policy, with your bucket's name in place of `your-bucket`:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::your-bucket/*"
+    }
+  ]
+}
+```
+
+3. Create an access key for that user, and paste both parts into the portal.
+
+The bucket can stay private.
 
 ### Cloudflare R2
 
@@ -56,4 +78,10 @@ page.
 
 From the printer's **...** menu, click **Send a test**. It uploads the
 sample order `TEST-1001`, and shows *The sample order arrived* with the
-bucket and folder, or *That didn't work* with the reason.
+bucket and folder, or *That didn't work* with the reason:
+
+| The reason | What to check |
+| --- | --- |
+| *There is no bucket called ...* | The bucket's name is mistyped. |
+| *That key may not add files to ...* | The key's policy, and the bucket's name in it. |
+| *... is in another region than ...* | **Region**. It must be the bucket's own. |

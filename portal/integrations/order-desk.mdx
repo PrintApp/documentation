@@ -37,8 +37,9 @@ page never keeps it.
 When you press **Send to printer**, the order appears in Order Desk with:
 
 - **Source:** *Print Portal*, and the job number as the source ID.
-- **Ship to:** the delivery address. The last lines are read as the town,
-  state and postcode, so keep addresses in that order.
+- **Ship to:** the delivery address. The end of it is read as the town,
+  state and postcode, so keep addresses in that order, on lines of their
+  own or on one line with commas.
 - **Return address:** your business, so the parcel ships blind.
 - **Items:** the name, product code and quantity, at a price of 0. The
   print specs (size, pages, sides, paper, weight, finish, colours,
@@ -59,6 +60,9 @@ The portal checks Order Desk every 5 minutes:
 | A shipment with a tracking number | The order is **Shipped**, with the tracking |
 | The order moves to another folder | A step with that folder's name |
 | The order is in **Canceled** | **Problem** |
+
+A folder counts from the portal's first check after the order arrives. If
+you move an order within its first 5 minutes, that move may not show.
 
 **Cancel order** in the portal moves the order to **Canceled** in Order
 Desk, unless it has already shipped.

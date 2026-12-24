@@ -13,13 +13,15 @@ A unit is a part of the client that orders print: a brand, an office, a
 branch, a department. Click **Add unit** to add one. Units can sit inside
 other units, so a brokerage can have brands, each with its own offices.
 
-Units matter in three places:
+Units matter in four places:
 
 - **Details.** A unit can have its own phone, address, opening hours or
   any other detail. Leave one empty and the unit uses the one above it.
   Designs fill themselves in with the unit's details.
 - **Products.** Each product can be limited to some units. A unit includes
   the ones inside it.
+- **May order.** A unit can be limited to some of the client's
+  [product groups](/portal/clients/products#product-groups).
 - **Order flow.** Approval and budgets can apply to some units only.
 
 ## Seats
@@ -41,8 +43,37 @@ Each seat has a **role**:
 
 Turn a seat's switch off to stop it ordering without deleting it.
 
+## How people sign in
+
+Leave **Email them that they have access** on when you add a seat.
+The portal then makes their account and emails them that it is ready:
+
+1. They click **Open the page** in the email. Their address is already
+   filled in on the sign-in page.
+2. They click **Next** and get a code by email.
+3. They type the code, and they are in.
+
+There is no password to choose or remember. Later they can go straight to
+[portal.print.app](https://portal.print.app), type their address and get a
+new code.
+
+Someone who already has an account with that address keeps it, and signs in
+the way they always do.
+
+To send the email later, or again, open the seat's **...** menu and choose
+**Email that they have access**. Their account is made then.
+
+## What a seat may order
+
+**May order** on a seat, or on a unit, is **Everything** or **Only some
+product groups**. A seat starts as **Same as their units**, and its own
+setting counts instead of its units'. With several units, a seat may order
+what any of them may.
+
+A product outside those groups doesn't show, and a direct link to it
+doesn't open it. Admins always see everything.
+
 <Note>
-    People sign in with the email address on their seat. Nobody else can
-    sign in to a client's portal: it is closed, and there is no public
-    sign-up for it.
+    A client's portal is closed. An account on its own opens nothing: only
+    an email address with a seat gets in.
 </Note>

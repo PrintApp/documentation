@@ -12,7 +12,8 @@ each product when you send it.
 
 ## Connect
 
-1. In **Settings**, under **Your store**, click **Connect WooCommerce**.
+1. In **Settings**, under **Connections**, find **Your store** and click
+   **Connect WooCommerce**.
 2. Enter **Your store's address**, starting with `https://`, and click
    **Continue**.
 3. WooCommerce opens its approval screen. Sign in if asked, and approve
@@ -22,7 +23,8 @@ each product when you send it.
 
 WooCommerce sends the keys straight to the portal, where they are stored
 encrypted. Finish the approval within 15 minutes. If you see
-*WooCommerce didn't send the keys*, connect again.
+*WooCommerce didn't send the keys*, connect again. If you press **Deny**,
+the portal says so and nothing is connected.
 
 Your store must be reachable on the internet over `https`. One store can
 be connected per business.
@@ -53,11 +55,22 @@ asks for approval. In WooCommerce it is:
   WooCommerce, with the note *Shipped:* and the tracking.
 - When it is cancelled in the portal, it is set to **Cancelled**.
 
+## Emails to your client
+
+WooCommerce emails the billing address when an order is set to
+**Completed**. The portal can't stop that. If your clients shouldn't get
+it, turn off **Completed order** in WooCommerce under **Settings**,
+**Emails**. That turns it off for all your orders.
+
 ## When something fails
 
 Each step is tried 3 times. If it still fails, the order in the portal
 shows *This order didn't go into your store* (or *wasn't marked
 fulfilled*, or *wasn't cancelled*) with the reason and **Try again**.
+
+A common reason is a key that may only read. In WooCommerce, under
+**Settings**, **Advanced**, **REST API**, set the portal's key to
+**Read/Write**, then click **Try again** on the order.
 
 ## Disconnect
 

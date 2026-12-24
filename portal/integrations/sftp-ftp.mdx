@@ -38,6 +38,9 @@ Build the folder from these tokens, such as `incoming/{client}/{orderNo}`:
 Tokens keep only letters, digits, `_`, `.` and `-`. The folder is created
 if it is missing.
 
+Over SFTP, the folder starts where the login starts, usually its home
+folder, not at the top of the server.
+
 ## What is uploaded
 
 For each order you send, the folder gets:
@@ -70,6 +73,9 @@ For each order you send, the folder gets:
 ```
 
 `page` is the order's page, where the files can be downloaded again.
+
+Over SFTP, other logins on the server can read the files, and only the one
+you entered can change them.
 
 ## When it is sent
 
