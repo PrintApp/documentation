@@ -1,0 +1,54 @@
+---
+title: Your store
+description: "Send each client's ready orders into your own Shopify or WooCommerce store, so you invoice, ship and report there as usual."
+---
+
+If you already run a Shopify or WooCommerce store, Print Portal can put
+each client's ready orders into it. You then invoice, ship and report on
+them there, the way you do for your other orders.
+
+<Frame>
+    <img alt="Your store, connected to a Shopify store in USD" src="/images/portal/your-store.png" />
+</Frame>
+
+## Connect your store
+
+In **Settings**, under **Connections**, find **Your store**. Click **Connect Shopify** or
+**Connect WooCommerce** and follow the steps.
+
+<CardGroup cols={2}>
+    <Card title="Shopify" icon="shopify" href="/portal/integrations/shopify">
+        Payment-pending orders in the Shopify store behind your Print.App store.
+    </Card>
+    <Card title="WooCommerce" icon="wordpress" href="/portal/integrations/woocommerce">
+        On-hold orders in your WooCommerce store.
+    </Card>
+</CardGroup>
+
+## Choose which clients
+
+On a client's **Order flow** tab, turn on **Orders into** your store.
+That client's ready orders go into your store as **payment-pending**
+orders, for one customer: the client.
+
+**Billing email** is the customer in your store. Leave it empty to use the
+email of whoever ordered.
+
+## What happens to an order
+
+- An order goes in once it is ready: placed, and approved where the
+  client asks for approval.
+- It is marked **fulfilled** in your store when it ships, and
+  **cancelled** when it is cancelled in the portal.
+- Shopify sends no email to your client about these orders. WooCommerce
+  emails them when an order is completed, unless you
+  [turn that email off](/portal/integrations/woocommerce#emails-to-your-client).
+
+<Note>
+    On Shopify, marking orders fulfilled needs one extra permission. The
+    **Your store** card shows **Approve in Shopify** until you have given
+    it. Orders still go in without it.
+</Note>
+
+Your store is separate from printers: the order still goes to the
+printer on each product when you send it.

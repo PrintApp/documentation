@@ -1,0 +1,62 @@
+---
+title: Products
+description: "What a client's people can order: its design, prices, who can see it and which printer prints it."
+---
+
+A client's **Products** tab lists what their people can order. Click
+**Add product** to add one, and turn a product's **On** switch off to hide
+it without deleting it.
+
+## A product's settings
+
+| Setting | What it does |
+| --- | --- |
+| **Name and description** | What people see on their portal, such as "Business card, 350 gsm silk". |
+| **Design** | The Print.App design people order from, chosen with **Choose a design**. Or let people order with their own file. |
+| **Prices** | A price for each quantity people can order, such as 50, 100 and 250. |
+| **Group** | The [product group](#product-groups) it is in, which is also its heading on the ordering page. |
+| **Who sees it** | The units that can order it. Pick none and everyone sees it. A unit includes the ones inside it. |
+| **Printer** | Who prints it: your default printer or another one. |
+| **Print specs** | Size, pages, sides, paper, weight, finish, colour and binding, and the printer's own product code. Needed for printers that take orders by PrintTalk. |
+
+## Product groups
+
+Click **Product groups** to add groups, such as *Stationery* and *Signs*,
+and put them in order. They are the headings on the client's ordering page.
+
+You can also limit a unit or a person to some of the groups, on the
+**People** tab. See [What a seat may order](/portal/clients/people#what-a-seat-may-order).
+A product without a group isn't in any of them, so people with a limit
+don't see it.
+
+## Choosing a design
+
+**Choose a design** shows the designs in your connected Print.App store,
+with its folders on the left and a search across every design. Keeping a
+folder per client makes this quicker.
+
+## Designs as order forms
+
+In Print Portal the design **is** the order form. You do not build a form
+per product: the fields people fill in come from the design's
+[smart fields](/guides/designs/objects/smart), dropdowns and parts that
+show or hide.
+
+When someone orders, the portal fills the design in for them:
+
+- **Company details** such as the office address, phone, website and logo
+  come from the client's **Data** and **Brand**. They are locked, so they
+  stay correct.
+- **Their own details** such as their name, mobile number and photo come
+  from their seat, and they can change them where the design allows.
+- **A row from a list**, such as an event's name, date and photo, fills
+  in when they pick it.
+
+See [Details and lists](/portal/clients/data) for where this data lives.
+
+## Their own files
+
+With [Filecheck connected](/portal/quickstart), a product can take
+people's own artwork instead of a design. Filecheck checks each file as
+it is uploaded and fixes what it can, such as bleed and colour, so the
+printer gets a print-ready PDF.

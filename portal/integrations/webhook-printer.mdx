@@ -1,0 +1,75 @@
+---
+title: Webhook printer
+description: "Send an order to a printer's own system as JSON, with the names of its print files and a page to download them from."
+---
+
+A webhook printer suits a printer, or a system of your own, that takes
+orders at a web address. The portal posts each order you send to it as
+JSON.
+
+<Note>
+    This is a printer: it gets the orders you send to it. To tell your own
+    system about every order and status change, use
+    [Webhooks](/portal/webhooks) in Settings instead.
+</Note>
+
+## Add a webhook printer
+
+In **Settings**, under **Printers**, click **Add a printer** and choose the
+webhook type.
+
+| Field | What it is |
+| --- | --- |
+| **Name** | Required. How you and your team see this printer. |
+| **Address** | Required. An `https` address. It gets the order as JSON with the names of its files and the page to download them from. |
+| **Header name** and **Header value** | Optional. A header sent with every request, such as `Authorization: Bearer ...`. The value is stored encrypted. |
+| **Orders go to** | Optional. With an address, they also get the [email](/portal/integrations/email), with its page to answer. |
+| **Your account number** | Optional. Shown on each order. |
+
+## What is sent
+
+A `POST` with `Content-Type: application/json` and
+`User-Agent: PrintPortal-Delivery/1`, plus your header if you set one:
+
+```json
+{
+  "event": "order.files",
+  "order": "1042",
+  "client": "Harbor Realty",
+  "from": "Your business",
+  "account": "C-2231",
+  "at": "2026-12-19T10:42:00Z",
+  "deliver": "Harbor Realty, Bayview office\nAttn: Alex Morgan\n14 Harbor Street\nBayview CA 94000",
+  "note": "Please use the uncoated stock",
+  "lines": [
+    { "name": "Business cards", "qty": 250, "pages": 2, "files": ["1042-1 Business cards.pdf"] }
+  ],
+  "files": [{ "name": "1042-1 Business cards.pdf", "type": "application/pdf" }],
+  "page": "https://portal.print.app/..."
+}
+```
+
+The files are not in the request. The receiving system downloads them
+from `page`, which works for 60 days. A test sends the same shape with
+`"event": "destination.test"`.
+
+Requests to a webhook printer are not signed. Use the header to check
+they come from you.
+
+## When it is sent
+
+When you press **Send to printer**, with one try and a 10 second wait.
+An answer other than `2xx` marks the order **Not sent**, with *It
+answered HTTP* and the code. Send it again once fixed.
+
+## What comes back
+
+The answer to the request only says whether it arrived. For the printer
+to mark the order **Confirmed**, **Problem** or **Shipped**, fill in
+**Orders go to**, so they also get the email and its page. For status
+sent back by API, use [PrintTalk](/portal/integrations/printtalk).
+
+## Send a test
+
+From the printer's **...** menu, click **Send a test**. It posts a sample
+order with `"event": "destination.test"`.

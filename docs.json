@@ -295,6 +295,79 @@
         ]
       },
       {
+        "tab": "Print Portal",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "portal/introduction",
+              "portal/quickstart",
+              "portal/how-it-works",
+              "portal/your-business",
+              "portal/pricing"
+            ]
+          },
+          {
+            "group": "Clients",
+            "pages": [
+              "portal/clients/people",
+              "portal/clients/products",
+              "portal/clients/data",
+              "portal/clients/brand"
+            ]
+          },
+          {
+            "group": "Orders",
+            "pages": [
+              "portal/orders",
+              "portal/order-flow",
+              "portal/view-as-client"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "portal/integrations/overview",
+              {
+                "group": "Printers",
+                "pages": [
+                  "portal/printers",
+                  "portal/integrations/email",
+                  "portal/integrations/sftp-ftp",
+                  "portal/integrations/s3",
+                  "portal/integrations/webhook-printer",
+                  "portal/integrations/printtalk"
+                ]
+              },
+              {
+                "group": "Shipping tools",
+                "pages": [
+                  "portal/integrations/order-desk",
+                  "portal/integrations/shipstation"
+                ]
+              },
+              {
+                "group": "Your store",
+                "pages": [
+                  "portal/your-store",
+                  "portal/integrations/shopify",
+                  "portal/integrations/woocommerce"
+                ]
+              },
+              "portal/integrations/print-app",
+              "portal/integrations/filecheck",
+              "portal/webhooks"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "portal/faqs"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "API References",
         "groups": [
           {

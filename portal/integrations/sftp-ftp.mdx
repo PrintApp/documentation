@@ -1,0 +1,103 @@
+---
+title: SFTP and FTP
+description: "Upload each order's print files and its details as JSON to a printer's server, such as a hotfolder, over SFTP, FTP or FTPS."
+---
+
+Many printers run a hotfolder: files dropped into a folder on their server
+go straight into prepress. An SFTP or FTP printer puts each order there.
+
+## Add an SFTP or FTP printer
+
+In **Settings**, under **Printers**, click **Add a printer** and choose
+**SFTP folder** or **FTP folder**.
+
+| Field | What it is |
+| --- | --- |
+| **Name** | Required. How you and your team see this printer. |
+| **Server** | Required. A name or address on the internet, such as `sftp.printer.com`. |
+| **Port** | 22 for SFTP and 21 for FTP, unless they gave you another. |
+| **User name** | Required for SFTP. Optional for FTP, which signs in as anonymous without one. |
+| **Password** | Their password. |
+| **Private key** | SFTP only. Paste a private key instead of a password. SFTP needs one or the other. |
+| **Use FTPS (encrypted)** | FTP only. Turn it on if their server takes FTPS. |
+| **Folder** | Where each order's files go. Empty: `orders/{orderNo}`. |
+| **Orders go to** | Optional. With an address, they also get the [email](/portal/integrations/email), with its page to say they have it or it has shipped. |
+| **Your account number** | Optional. Shown on each order. |
+
+### Folder tokens
+
+Build the folder from these tokens, such as `incoming/{client}/{orderNo}`:
+
+| Token | Becomes |
+| --- | --- |
+| `{orderNo}` | The order number, such as `1042` |
+| `{client}` | The client's name |
+| `{printer}` | This printer's name |
+| `{date}` | The date it was sent, as `YYYYMMDD` (UTC) |
+
+Tokens keep only letters, digits, `_`, `.` and `-`. The folder is created
+if it is missing.
+
+Over SFTP, the folder starts where the login starts, usually its home
+folder, not at the top of the server.
+
+## What is uploaded
+
+For each order you send, the folder gets:
+
+- **The print files**, one PDF per item, named `{orderNo}-{line} {item}.pdf`,
+  such as `1042-1 Business cards.pdf`. An item with more than one file adds
+  `-2`, `-3` and so on.
+- **The order as JSON**, named `{orderNo}.json`:
+
+```json 1042.json
+{
+  "order": "1042",
+  "client": "Harbor Realty",
+  "from": "Your business",
+  "account": "C-2231",
+  "at": "2026-12-19T10:42:00Z",
+  "deliver": "Harbor Realty, Bayview office\nAttn: Alex Morgan\n14 Harbor Street\nBayview CA 94000",
+  "note": "Please use the uncoated stock",
+  "page": "https://portal.print.app/...",
+  "lines": [
+    {
+      "name": "Business cards",
+      "qty": 250,
+      "pages": 2,
+      "values": { "Full name": "Alex Morgan", "Mobile": "(555) 010-2231" },
+      "files": ["1042-1 Business cards.pdf"]
+    }
+  ]
+}
+```
+
+`page` is the order's page, where the files can be downloaded again.
+
+Over SFTP, other logins on the server can read the files, and only the one
+you entered can change them.
+
+## When it is sent
+
+Files go when you press **Send to printer**, with one try. If the upload
+fails, the order shows **Not sent** and why, such as *The files couldn't
+be delivered*. Fix the cause and send it again.
+
+## What comes back
+
+A folder can't answer. If you filled in **Orders go to**, the printer
+also gets the email and can mark the order **Confirmed**, **Problem** or
+**Shipped** from its page.
+
+## Send a test
+
+From the printer's **...** menu, click **Send a test**. It uploads a
+sample order, `TEST-1001`, with a one-page PDF and `TEST-1001.json`, for
+a client called *Sample client*.
+
+| You see | What to check |
+| --- | --- |
+| *The sample order arrived* | Nothing. It works. |
+| *That server is inside a network* | Use the server's public name or address, not a local one. |
+| *... can't be found* | The server name is mistyped, or not public. |
+| *That didn't work*, with a reason | The reason names the problem: often the user name, password, key or folder rights. |

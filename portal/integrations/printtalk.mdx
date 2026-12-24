@@ -1,0 +1,113 @@
+---
+title: PrintTalk
+description: "Send orders to any print company that accepts the PrintTalk 2.2 standard, and get confirmations, status and tracking back by API."
+---
+
+PrintTalk is the print industry's standard, from CIP4, for sending orders
+between systems. Print Portal speaks **PrintTalk 2.2** with **XJDF 2.2**,
+in JSON, so one connection works with any print company that accepts the
+standard, and their answers come back into the order.
+
+For a print company with its own API instead, Print.App can put a
+translator in between, so your portal still speaks only the standard.
+That is how [Order Desk](/portal/integrations/order-desk) and
+[ShipStation](/portal/integrations/shipstation) work.
+
+## Add a PrintTalk printer
+
+In **Settings**, under **Printers**, click **Add a printer** and choose
+**PrintTalk (the print industry's standard)**.
+
+| Field | What it is |
+| --- | --- |
+| **Name** | Required. How you and your team see this printer. |
+| **Their PrintTalk address** | Required. The `https` address of their PrintTalk API, from the print company. Orders go to its `order/purchaseorder`. |
+| **Their token** | If they gave you one. It is sent with every order as a bearer token. |
+| **Their answers** | **They send them to us**: they post confirmations, status and tracking to an address we give you. **We collect them**: we ask them for news every 5 minutes, for printers that can't send it. |
+
+### Where they send answers
+
+If you chose **They send them to us**, saving the printer opens **Where
+*printer* sends answers**, with an **Address** and a **Token** to copy and
+give the print company. They send the token as `Authorization: Bearer`.
+You can find them again in the printer's **...** menu, under **Where they
+send answers**.
+
+**Make a new token** replaces it. The old token stops working at once, so
+give the print company the new one.
+
+## Print specs on each product
+
+A PrintTalk printer makes the product from its description, so fill in a
+product's **Print specs**:
+
+| Spec | Example |
+| --- | --- |
+| **Their product code** | Often enough on its own. |
+| **Printed sides** | One or both. |
+| **Paper** and **Paper weight (g/m²)** | Silk, 350 |
+| **Finish** | Matt laminate |
+| **Colour** | Full colour |
+| **Binding** | Saddle stitched |
+
+The size and pages come from the design.
+
+## What is sent
+
+When you press **Send to printer**, the portal posts a **PurchaseOrder**
+to `{address}/order/purchaseorder`, as
+`application/vnd.cip4-ptk+json`. It holds:
+
+- **One product per item:** the quantity, the name, their product code,
+  and the size, pages, sides, paper, finish, colour and binding.
+- **Customer info:** the job name, such as *Harbor Realty, order 1042*,
+  and the PO number if the client gave one.
+- **Delivery:** the client, the person who ordered and the address, with
+  your business name as the sender, so they can ship blind.
+- **The print files:** links that always lead to a fresh download, for as
+  long as the order's page lasts.
+
+The job ID is the order number. A later send of the same order to the
+same printer adds `-2`, `-3` and so on. The purchase order is open for
+7 days.
+
+If the request fails with a `5xx`, a `429`, a timeout or a network error,
+it is tried again, 3 times in all. A `401` or `403` shows *The printer
+didn't accept the token*.
+
+## What comes back
+
+| They send | The order shows |
+| --- | --- |
+| A confirmation | **Confirmed** |
+| A refusal | **Problem**, with the reason in plain words |
+| Status along the way | Each step, such as **Printed** |
+| Tracking, or shipped or delivered | **Shipped**, with the tracking |
+
+You get an email when they confirm, report a problem or ship, as with an
+[email printer](/portal/integrations/email). Steps along the way send no
+email.
+
+### Ask where it is
+
+On a sent order, **Ask where it is** sends them a status request.
+
+### Cancel
+
+**Cancel order** tells every PrintTalk printer that has the order. They
+may refuse if it is too far along, and the order shows *They confirmed
+the cancellation* or *They couldn't cancel it*.
+
+## Send a test
+
+From the printer's **...** menu, click **Send a test**. It asks the
+printer about a made-up order. *They answered. The address and token
+work* means it is ready.
+
+## For print companies
+
+To take orders from Print Portal resellers, accept PrintTalk 2.2
+PurchaseOrders in JSON (ICS Cus-APP_L1-2.2) at `order/purchaseorder`,
+and answer with confirmations, status and tracking, either to the
+address and token the reseller gives you, or at `{address}/poll`, which
+the portal checks every 5 minutes.
