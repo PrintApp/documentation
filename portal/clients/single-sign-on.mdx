@@ -48,6 +48,13 @@ These are the values, whatever login they use:
 | Entity ID (audience) | `urn:amazon:cognito:sp:eu-west-1_w3mu5xgwt` |
 | Email address, sent as the claim or attribute | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` |
 
+Names are optional. Microsoft sends them by itself. In Google Workspace and
+Okta, add the first name as
+`http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname` and the last
+name as `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`.
+Without them, someone let in from the company is listed by their email
+address.
+
 <Tabs>
     <Tab title="Microsoft Entra ID">
         1. In the [Microsoft Entra admin center](https://entra.microsoft.com),
