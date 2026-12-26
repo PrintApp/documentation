@@ -311,6 +311,7 @@
             "group": "Clients",
             "pages": [
               "portal/clients/people",
+              "portal/clients/single-sign-on",
               "portal/clients/products",
               "portal/clients/data",
               "portal/clients/brand"
