@@ -1,0 +1,122 @@
+---
+title: Odoo
+description: "Put each client's ready Print Portal orders into your own Odoo as confirmed sales orders, so you invoice there. Works with Odoo 18, 19 and 20."
+---
+
+If you run your business on Odoo, Print Portal can put each client's
+ready orders into it, as confirmed sales orders for that client. You then
+invoice and report on them there, with your other orders.
+
+This is separate from printers: the order still goes to the printer on
+each product when you send it.
+
+## Before you start
+
+- **Odoo 18 or newer**, with the **Sales** app installed.
+- **An address on the internet** that starts with `https://`.
+- **An Odoo user** who can add sales orders, contacts and products. The
+  portal does everything as this user.
+- On **Odoo Online**, API keys only work with Odoo's **Custom** plan.
+
+Nothing is installed in your Odoo.
+
+## Make an API key
+
+1. In Odoo, sign in as that user and open your own **Preferences**, then
+   **Security**.
+2. Add an API key. Name it **Print Portal**, so the portal can find when
+   it ends.
+3. Let it last as long as Odoo allows, and copy the key. Odoo shows it
+   once.
+
+## Connect
+
+1. In the portal, open **Settings**, then **Connections**. On **Your
+   store**, click **Connect** and choose **Odoo**.
+2. Enter **Your Odoo's address**, the one you open Odoo with, and the
+   **API key**. Never enter your password.
+3. If the portal asks for **Your Odoo login**, enter the email or name you
+   sign in to Odoo with. If it asks for the **Database name**, whoever
+   looks after your Odoo knows it.
+4. The card shows **Connected**, with your company's name and currency.
+
+The key is stored encrypted and never shown again. One store can be
+connected per business.
+
+| If you see | Do this |
+| --- | --- |
+| *Odoo didn't accept that API key.* | Copy the whole key again. On Odoo Online, check that you have the Custom plan. |
+| *That API key can only read.* | Make a key that can also write. |
+| *This Odoo user can't add sales orders.* | Give the user access to **Sales** in Odoo, then connect again. |
+| *This Odoo user can't add products.* | Add a service in Odoo named **Print Portal order**, with the internal reference `PRINT-PORTAL`, then connect again. |
+| *This Odoo user can't add contacts.* | You can still connect. Add each new client to Odoo as a company first, with their billing email. |
+
+## Choose which clients
+
+On each client's **Order flow** tab, under **Orders into** your Odoo:
+
+- **Send this client's orders to your store** is on by default. Turn it
+  off for clients you invoice elsewhere.
+- **Billing email** finds the customer in Odoo. Leave it empty to use the
+  email of whoever ordered.
+
+## The order in Odoo
+
+An order goes in once it is ready: placed, and approved where the client
+asks for approval. In Odoo it is a **confirmed sales order**, with:
+
+- **Customer:** the company that has the billing email. If there is none,
+  the company with the client's name, or a new one.
+- **Lines:** one per item, titled such as *Business cards × 250*, with a
+  quantity of 1 at the item's total. They all use one service product,
+  **Print Portal order**, which the portal adds when you connect.
+- **Customer Reference:** the PO number, if the client gave one.
+- **Source Document:** the portal order, so it never goes in twice.
+- **A note** only your team sees: who ordered it, where it goes and a link
+  to the portal order.
+
+The portal sends your client no email from Odoo about these orders.
+
+### Tax and currency
+
+- Odoo adds the taxes set on the **Print Portal order** product, so check
+  them once in Odoo.
+- If that tax is included in prices in your Odoo, the portal's prices
+  count as prices with tax. The **Your store** card tells you so.
+- An order in another currency than your company's needs a pricelist in
+  that currency in Odoo.
+
+## Shipped and cancelled
+
+- When the order ships in the portal, its lines are marked **delivered**
+  in Odoo, with the tracking in a note.
+- When it is cancelled in the portal, it is **cancelled** in Odoo. An
+  order you locked in Odoo has to be unlocked there first.
+
+## When the key ends
+
+Odoo's API keys can have an end date. What happens then depends on your
+Odoo:
+
+- **Odoo 19 and 20, with an administrator's key:** the portal makes itself
+  a new key before the old one ends. You don't have to do anything.
+- **Any other user's key, and Odoo 18:** the portal emails your owners and
+  managers two weeks before the key ends, and again three days before. The
+  **Your store** card shows the date too.
+
+To put in a new key, click **Change API key** on the card. If a key
+ended and some orders didn't go in, open them and click **Try again**.
+
+## When something fails
+
+Each step is tried 3 times. If it still fails, the order in the portal
+shows *This order didn't go into your store* (or *wasn't marked
+fulfilled*, or *wasn't cancelled*) with the reason and **Try again**. An
+order that went in shows the tag **Store** with its number in Odoo and
+**Open it in your store**.
+
+## Disconnect
+
+On the **Your store** card, disconnect to stop new orders going in.
+Orders already in Odoo stay as they are. Then delete the key you made, in
+Odoo under your **Preferences**, **Security**.
