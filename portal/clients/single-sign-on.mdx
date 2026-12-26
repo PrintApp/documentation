@@ -1,0 +1,179 @@
+---
+title: Single sign-on
+description: "Let a client's people sign in to their portal with their work login: Microsoft Entra ID, Google Workspace, Okta or another SAML 2.0 login."
+---
+
+With single sign-on, a client's people open their portal with the login
+they already use at work. You switch it on per client, and it is
+included in the portal. It works with
+Microsoft Entra ID, Google Workspace, Okta and any other login that
+supports SAML 2.0.
+
+You set it up under **Single sign-on**, at the bottom of the client's
+**People** tab. The company's IT does its part in their own system, so you
+send them three values and they send you one link or file back.
+
+<Frame>
+    <img alt="Single sign-on switched on for a client, with its sign-in link and the settings Let in anyone from the company and Company login only" src="/images/portal/single-sign-on.png" />
+</Frame>
+
+## Set it up
+
+<Steps>
+    <Step title="Send the values to the company's IT">
+        Click **Set up**. **Copy as a message** copies all three values with
+        a short explanation, ready to paste into an email.
+    </Step>
+    <Step title="Add what they send back">
+        Paste their **Metadata link**, or click **They sent a file instead**
+        and choose the file. Then add **The company's email domains**, such
+        as `acme.com`, with a comma between them, and click **Save**.
+    </Step>
+    <Step title="Try it with one person">
+        Copy the client's sign-in link and send it to one person there. They
+        sign in and see *The login works*. Nobody gets into the portal yet.
+    </Step>
+    <Step title="Switch it on">
+        Click **Check** to see that it worked, then turn the switch on. It
+        can't be switched on before one person's sign-in has worked.
+    </Step>
+</Steps>
+
+## What the company's IT does
+
+These are the values, whatever login they use:
+
+| Value | What to enter |
+| --- | --- |
+| Reply URL (ACS URL) | `https://login.print.app/saml2/idpresponse` |
+| Entity ID (audience) | `urn:amazon:cognito:sp:eu-west-1_w3mu5xgwt` |
+| Email address, sent as the claim or attribute | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` |
+
+Names are optional. Microsoft sends them by itself. In Google Workspace and
+Okta, add the first name as
+`http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname` and the last
+name as `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`.
+Without them, someone let in from the company is listed by their email
+address.
+
+<Tabs>
+    <Tab title="Microsoft Entra ID">
+        1. In the [Microsoft Entra admin center](https://entra.microsoft.com),
+           open **Enterprise apps** and click **New application**, then
+           **Create your own application**.
+        2. Name it, choose **Integrate any other application you don't find
+           in the gallery (Non-gallery)** and click **Create**.
+        3. Open **Single sign-on** and choose **SAML**. Under **Basic SAML
+           Configuration**, click **Edit**. Enter the Entity ID in
+           **Identifier (Entity ID)** and the Reply URL in **Reply URL
+           (Assertion Consumer Service URL)**, then **Save**.
+        4. Leave the claims as they are: Entra already sends the email
+           address under the right name.
+        5. Under **Users and groups**, assign the people who order.
+        6. Under **SAML Certificates**, copy **App Federation Metadata Url**
+           and send it back.
+
+        <Note>
+            Entra takes the address from the person's **Email** field. If
+            that is empty, fill it in, or change the source of the
+            `emailaddress` claim to `user.userprincipalname`.
+        </Note>
+    </Tab>
+    <Tab title="Google Workspace">
+        1. As a super administrator in the
+           [Admin console](https://admin.google.com), open **Apps**, **Web
+           and mobile apps**. Click **Add app**, **Add custom SAML app**,
+           and name it.
+        2. Download the IdP metadata, and send that file back. Click
+           **Continue**.
+        3. Enter the Reply URL in **ACS URL** and the Entity ID in **Entity
+           ID**, and click **Continue**.
+        4. Click **Add mapping**. Choose **Primary email**, and enter the
+           email name from the table above as the app attribute. Click
+           **Finish**.
+        5. On the app's page, open **User access** and turn it on for the
+           people who order.
+
+        <Note>
+            Google says a change can take up to 24 hours to reach everyone,
+            though it is usually faster.
+        </Note>
+    </Tab>
+    <Tab title="Okta">
+        1. In the Okta Admin Console, open **Applications**,
+           **Applications**. Click **Create App Integration**, choose
+           **SAML 2.0**, click **Next** and name it.
+        2. Enter the Reply URL in **Single sign-on URL** and the Entity ID in
+           **Audience URI (SP Entity ID)**.
+        3. Add an attribute statement: the email name from the table above as
+           the name, and `user.email` as the value. Finish the wizard.
+        4. On the **Assignments** tab, assign the people or groups who order.
+        5. On the **Sign On** tab, under **SAML Signing Certificates**, open
+           **Actions** next to the active certificate and click **View IdP
+           metadata**. Send back that page's address.
+    </Tab>
+    <Tab title="Another login">
+        Add the portal as a SAML 2.0 service provider with the values in the
+        table. Sign-in starts at the client's sign-in link. Then send back
+        the metadata as an `https` link or an XML file.
+    </Tab>
+</Tabs>
+
+## Who gets in
+
+By default, only people with a seat. Someone else from the company can sign
+in at work, but the portal tells them that nobody has added them yet.
+
+- **Let in anyone from the company** adds a seat for anyone with an address
+  at the company's domains when they first sign in. They can place orders;
+  change their role or units afterwards, as for any
+  [seat](/portal/clients/people#seats).
+- **Company login only** stops emailed codes for this client. If someone
+  with a seat has an address outside the company's domains, the portal names
+  them and leaves the setting off until you switch them off or remove them.
+
+Without **Company login only**, people can still sign in with a code by
+email.
+
+## How people sign in
+
+Each client has its own sign-in link, and people get it in the email that
+says they have access. After the first time, the browser remembers the company,
+and [portal.print.app](https://portal.print.app) takes them straight there.
+
+A company login opens that client's portal and nothing else. Someone who
+also has a seat with another client signs in there with a code by email:
+**Sign in another way**, after signing out.
+
+Everyone signs in again after 12 hours. When IT closes someone's work login
+and **Company login only** is on, they are out of the portal within that
+time.
+
+## Opening it from the company's app menu
+
+The portal only accepts a sign-in that starts at the client's own link. A
+tile that Microsoft, Google or Okta makes by itself starts at the other end,
+so it needs a small change:
+
+- **Microsoft Entra ID:** under **Basic SAML Configuration**, enter the
+  client's sign-in link in **Sign on URL**. The tile in My Apps then opens
+  that link.
+- **Okta:** hide the app's own icon from users, and add a **Bookmark App**
+  with the client's sign-in link.
+- **Google Workspace:** the tile in Google's app menu can't open the portal.
+  Give people the sign-in link to bookmark instead.
+
+## If something doesn't work
+
+| If they see | What to do |
+| --- | --- |
+| *You can't open this portal yet*, and that nobody has added them | Add a seat with exactly the address the page shows. |
+| *You can't open this portal yet*, and that the portal doesn't take their address | Open **Change** and add the part after the @ to the email domains, or have IT send the right address. |
+| *Your company's login didn't say what your email address is* | IT has to send the address under the name in the table above. |
+| *The login at … didn't finish* | Send IT the words after *What it said*. Often the person isn't assigned to the app, or the certificate has changed. |
+| An error after opening the portal from the company's app menu | Open the client's sign-in link instead, and see [the app menu](#opening-it-from-the-companys-app-menu). |
+| *This sign-in link doesn't work any more* | Single sign-on was removed and maybe set up again. Send them the new link. |
+
+If you added a file instead of a link, the portal shows when the company's
+certificate ends. Ask IT for a new file before then, and add it with
+**Change** in the **...** menu.
