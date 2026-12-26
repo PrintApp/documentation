@@ -352,7 +352,8 @@
                 "pages": [
                   "portal/your-store",
                   "portal/integrations/shopify",
-                  "portal/integrations/woocommerce"
+                  "portal/integrations/woocommerce",
+                  "portal/integrations/odoo"
                 ]
               },
               "portal/integrations/print-app",

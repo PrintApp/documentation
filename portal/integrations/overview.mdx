@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: "Everywhere a Print Portal order can go: printers by email, SFTP, FTP, S3 or webhook, PrintTalk print companies, Order Desk, ShipStation, your Shopify or WooCommerce store, and your own systems."
+description: "Everywhere a Print Portal order can go: printers by email, SFTP, FTP, S3 or webhook, PrintTalk print companies, Order Desk, ShipStation, your Shopify, WooCommerce or Odoo, and your own systems."
 ---
 
 Print Portal does not print. Each order goes where you choose: to a
@@ -47,16 +47,19 @@ the order shipped. Add them in **Settings**, under **Printers**, with
 
 ## Your store
 
-Put each client's ready orders into your own store, to invoice, ship and
-report there. Set it up in **Settings**, under
+Put each client's ready orders into your own store or Odoo, to invoice,
+ship and report there. Set it up in **Settings**, under
 **Connections**.
 
-<CardGroup cols={2}>
+<CardGroup cols={3}>
     <Card title="Shopify" icon="shopify" href="/portal/integrations/shopify">
         Payment-pending orders in the Shopify store behind your Print.App store.
     </Card>
     <Card title="WooCommerce" icon="wordpress" href="/portal/integrations/woocommerce">
         On-hold orders in your WooCommerce store.
+    </Card>
+    <Card title="Odoo" icon="building" href="/portal/integrations/odoo">
+        Confirmed sales orders in your Odoo.
     </Card>
 </CardGroup>
 
@@ -82,8 +85,8 @@ report there. Set it up in **Settings**, under
 | Files to land in a printer's hotfolder | [SFTP and FTP](/portal/integrations/sftp-ftp) or [S3](/portal/integrations/s3) |
 | A print company's system to take the order and send back status | [PrintTalk](/portal/integrations/printtalk) |
 | To ship from a tool you already use | [Order Desk](/portal/integrations/order-desk) or [ShipStation](/portal/integrations/shipstation) |
-| To invoice clients from your store | [Shopify](/portal/integrations/shopify) or [WooCommerce](/portal/integrations/woocommerce) |
-| Your ERP or MIS to know about every order | [Webhooks](/portal/webhooks) |
+| To invoice clients from your store or Odoo | [Shopify](/portal/integrations/shopify), [WooCommerce](/portal/integrations/woocommerce) or [Odoo](/portal/integrations/odoo) |
+| Another ERP or MIS to know about every order | [Webhooks](/portal/webhooks) |
 
 ## Keys and passwords
 
@@ -92,8 +95,8 @@ again. An edit form shows **Kept. Type to change it.**; leave the field
 empty to keep what is stored.
 
 Every address must be on the internet. Local and private addresses, such
-as `localhost` or `192.168.x.x`, are refused, and webhook, PrintTalk, R2
-and WooCommerce addresses must use `https`.
+as `localhost` or `192.168.x.x`, are refused, and webhook, PrintTalk, R2,
+WooCommerce and Odoo addresses must use `https`.
 
 Only owners and managers can change integrations. Other people on your
 team can see them.
