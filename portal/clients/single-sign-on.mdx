@@ -129,9 +129,8 @@ email.
 
 ## How people sign in
 
-Each client has its own sign-in link. People get it in the email that says
-they have access, and the company's IT can also add it to the list of apps
-people see at work. After the first time, the browser remembers the company,
+Each client has its own sign-in link, and people get it in the email that
+says they have access. After the first time, the browser remembers the company,
 and [portal.print.app](https://portal.print.app) takes them straight there.
 
 A company login opens that client's portal and nothing else. Someone who
@@ -142,6 +141,20 @@ Everyone signs in again after 12 hours. When IT closes someone's work login
 and **Company login only** is on, they are out of the portal within that
 time.
 
+## Opening it from the company's app menu
+
+The portal only accepts a sign-in that starts at the client's own link. A
+tile that Microsoft, Google or Okta makes by itself starts at the other end,
+so it needs a small change:
+
+- **Microsoft Entra ID:** under **Basic SAML Configuration**, enter the
+  client's sign-in link in **Sign on URL**. The tile in My Apps then opens
+  that link.
+- **Okta:** hide the app's own icon from users, and add a **Bookmark App**
+  with the client's sign-in link.
+- **Google Workspace:** the tile in Google's app menu can't open the portal.
+  Give people the sign-in link to bookmark instead.
+
 ## If something doesn't work
 
 | If they see | What to do |
@@ -150,6 +163,7 @@ time.
 | *You can't open this portal yet*, and that the portal doesn't take their address | Open **Change** and add the part after the @ to the email domains, or have IT send the right address. |
 | *Your company's login didn't say what your email address is* | IT has to send the address under the name in the table above. |
 | *The login at … didn't finish* | Send IT the words after *What it said*. Often the person isn't assigned to the app, or the certificate has changed. |
+| An error after opening the portal from the company's app menu | Open the client's sign-in link instead, and see [the app menu](#opening-it-from-the-companys-app-menu). |
 | *This sign-in link doesn't work any more* | Single sign-on was removed and maybe set up again. Send them the new link. |
 
 If you added a file instead of a link, the portal shows when the company's
