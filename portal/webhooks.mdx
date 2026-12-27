@@ -46,7 +46,7 @@ A `POST` with a JSON body:
 | `unit`, `seat` | The unit and person it was ordered for. |
 | `by`, `placedBy` | Who ordered it, and who placed it for them, if someone else did. |
 | `po` | The PO or cost-centre number, if asked. |
-| `lines` | Each item: its product, kind, name, quantity, price, note, field values and file names. |
+| `lines` | Each item: its product, kind, name, quantity, price, note, field values and file names. `options` lists what was chosen of the product's [options](/portal/clients/products#options): each one's `option`, `choice` and `price`. The item's price already includes them. |
 | `total`, `currency` | The order's total. |
 | `address`, `note` | Where it goes, and the note. |
 | `log` | What has happened to it so far. |
