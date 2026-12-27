@@ -59,7 +59,9 @@ to `{address}/order/purchaseorder`, as
 `application/vnd.cip4-ptk+json`. It holds:
 
 - **One product per item:** the quantity, the name, their product code,
-  and the size, pages, sides, paper, finish, colour and binding.
+  and the size, pages, sides, paper, finish, colour and binding. The
+  chosen [options](/portal/clients/products#options) are comments on it,
+  with `Type` *BuyerOption*, and so is the item's note, without a type.
 - **Customer info:** the job name, such as *Harbor Realty, order 1042*,
   and the PO number if the client gave one.
 - **Delivery:** the client, the person who ordered and the address, with
