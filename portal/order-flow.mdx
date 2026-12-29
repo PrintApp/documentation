@@ -1,6 +1,6 @@
 ---
 title: Order flow
-description: "The steps before an order goes to print: approval, budgets, PO or cost-centre numbers and proof sign-off. Switch on what each client needs."
+description: "The steps before an order goes to print: approval, budgets, PO or cost-centre numbers and proof sign-off, and what is added for shipping and sales tax. Switch on what each client needs."
 ---
 
 A client's **Order flow** tab holds the steps an order goes through before
@@ -54,6 +54,31 @@ Asked when someone orders, and kept on the order for your invoice.
   [lists](/portal/clients/data#lists). Only the first column of its rows
   is accepted, and people pick from it as they type.
 - **Required:** off lets them leave it empty.
+
+## Shipping and sales tax
+
+Two charges you can add to every order a client places: a set amount for
+shipping, and sales tax as a percentage.
+
+<Frame>
+    <img alt="Shipping and sales tax: 15 USD shipping for each order, 6% sales tax on the products, and an example of what a 100.00 USD order comes to" src="/images/portal/shipping-and-sales-tax.png" />
+</Frame>
+
+- **Charge for shipping:** one amount for each order, whatever is in it.
+- **Add sales tax:** a rate such as 6 or 8.875, worked out on the
+  products. Switch on **Tax the shipping too** to count the shipping in.
+- **What the client sees:** the name of each charge, such as Delivery or
+  VAT.
+
+People see both charges in their basket before they order, and the order
+page and emails list them. They are part of the order's total, so
+approval amounts and budgets count them too. A change applies to new
+orders only: orders already placed keep what they came to.
+
+If [your store](/portal/your-store) is connected, Shopify gets both
+charges as lines on the order. WooCommerce and Odoo get the shipping, and
+work out the tax by their own settings, so check that they match. The
+portal's amounts are in the order's note.
 
 ## Proof sign-off
 
