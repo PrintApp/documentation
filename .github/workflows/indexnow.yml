@@ -1,0 +1,43 @@
+# After a docs release, tell Bing and the other IndexNow engines which pages changed.
+# See scripts/indexnow.mjs. The website (print.app) has its own step for its own pages.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Submit pages changed since this commit (default - the last successful run)
+        required: false
+      dry_run:
+        description: Only list the pages, submit nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  checks: read
+  actions: read
+
+# One at a time, so each run starts from what the one before it submitted.
+concurrency:
+  group: indexnow
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE: ${{ inputs.base }}
+          BEFORE: ${{ github.event.before }}
+          DRY_RUN: ${{ inputs.dry_run }}
