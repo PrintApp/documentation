@@ -18,6 +18,8 @@ mintlify dev
 
 Changes will be deployed to production automatically after pushing to the default branch.
 
+Each release also sends the changed pages to IndexNow, so Bing picks them up sooner (`scripts/indexnow.mjs`, run by the IndexNow workflow).
+
 You can also preview changes using PRs, which generates a preview link of the docs.
 
 #### Troubleshooting
